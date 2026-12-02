@@ -1,0 +1,2376 @@
+{
+  "experiment": "v1_roadmap_exp3_sft_drift_causal_ablation",
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "cuda_visible_devices": "3",
+  "elapsed_sec": 1215.8,
+  "split_audit": {
+    "wiki2": {
+      "train_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "val_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+      "test_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "cal_n_chunks": 128,
+      "cal_split_sha256": "aee2d3bae6beef88eff26207ad40fea0b0dcb4c3b14354e153a0149127be3792",
+      "sft_n_chunks": 512,
+      "sft_total_tokens": 131072,
+      "sft_split_sha256": "3851980690217f8c7aa222e7d37660f3b3a9ae9d934a1e9ab0e8a49c90981829",
+      "val_n_chunks": 32,
+      "val_split_sha256": "802eb4aff8377919b3a6548ee38c8060b7be54dff9a40a3f02b818d1cfb82e95",
+      "test_n_chunks": 64,
+      "test_scored_predictions": 16320,
+      "test_split_sha256": "92cc6b6b54020b5165300aa7657e6e7c60863cd8e98aa74733471dd855139eb2",
+      "overlaps": {
+        "cal_sft": 0,
+        "cal_val": 0,
+        "cal_test": 0,
+        "sft_val": 0,
+        "sft_test": 0,
+        "val_test": 0
+      }
+    },
+    "fineweb_edu": {
+      "eval_n_chunks": 64,
+      "eval_seq_len": 256,
+      "sft_n_chunks": 256,
+      "sft_seq_len": 512,
+      "doc_id_overlap": 0
+    }
+  },
+  "cold_banks": {
+    "A": {
+      "1": 18,
+      "34": 148,
+      "36": 150,
+      "37": 203,
+      "39": 135
+    },
+    "B": {
+      "1": 201,
+      "34": 60,
+      "36": 90,
+      "37": 249,
+      "39": 51
+    },
+    "C": {
+      "1": 122,
+      "34": 237,
+      "36": 175,
+      "37": 188,
+      "39": 150
+    }
+  },
+  "parameter_partition": {
+    "norms_embed_lmhead": 1017284608,
+    "attention": 1284188800,
+    "routers": 20971520,
+    "routed_experts": 32212254720,
+    "shared_experts": 125911040
+  },
+  "pre_sft_baseline": {
+    "three_tenant": {
+      "total_correct": 140,
+      "total": 144,
+      "total_acc_pct": 97.22,
+      "unseen_correct": 74,
+      "unseen_total": 78,
+      "unseen_acc_pct": 94.87,
+      "routing_l1_topk_pct": 100.0,
+      "routing_core_topk_pct": 100.0,
+      "routing_all_topk_pct": 100.0,
+      "per_bank": {
+        "A": {
+          "total_correct": 32,
+          "total": 32,
+          "total_acc_pct": 100.0,
+          "unseen_correct": 14,
+          "unseen_total": 14,
+          "unseen_acc_pct": 100.0,
+          "routing_l1_topk_pct": 100.0,
+          "routing_core_topk_pct": 100.0,
+          "routing_core_top1_pct": 100.0,
+          "routing_hits_by_layer": {
+            "L1": 32,
+            "L34": 32,
+            "L36": 32,
+            "L37": 32,
+            "L39": 32
+          }
+        },
+        "B": {
+          "total_correct": 44,
+          "total": 48,
+          "total_acc_pct": 91.67,
+          "unseen_correct": 20,
+          "unseen_total": 24,
+          "unseen_acc_pct": 83.33,
+          "routing_l1_topk_pct": 100.0,
+          "routing_core_topk_pct": 100.0,
+          "routing_core_top1_pct": 100.0,
+          "routing_hits_by_layer": {
+            "L1": 48,
+            "L34": 48,
+            "L36": 48,
+            "L37": 48,
+            "L39": 48
+          }
+        },
+        "C": {
+          "total_correct": 64,
+          "total": 64,
+          "total_acc_pct": 100.0,
+          "unseen_correct": 40,
+          "unseen_total": 40,
+          "unseen_acc_pct": 100.0,
+          "routing_l1_topk_pct": 100.0,
+          "routing_core_topk_pct": 100.0,
+          "routing_core_top1_pct": 100.0,
+          "routing_hits_by_layer": {
+            "L1": 64,
+            "L34": 64,
+            "L36": 64,
+            "L37": 64,
+            "L39": 64
+          }
+        }
+      }
+    },
+    "wiki2_test": {
+      "ppl": 8.64383,
+      "mean_nll": 2.1568458,
+      "n_scored_predictions": 16320
+    },
+    "fineweb_eval": {
+      "ppl": 9.404892,
+      "mean_nll": 2.24123,
+      "n_scored_predictions": 16320
+    }
+  },
+  "main_100step_full_sft": {
+    "label": "FullSFT_100steps_lr1e5_wd001",
+    "total_steps": 100,
+    "lr": 1e-05,
+    "weight_decay": 0.01,
+    "batch_size": 1,
+    "seq_len": 512,
+    "attention_mask": "None (unpadded Gated-DeltaNet backward fix)",
+    "tokens_trained": 51200,
+    "frozen_groups": [],
+    "n_trainable_params": 34660610688,
+    "n_frozen_params": 0,
+    "train_loss_first5": 2.1475,
+    "train_loss_last5": 1.8174,
+    "train_loss_drop": 0.3302,
+    "gradient_telemetry_summary": {
+      "exact_zero_cold_grad_steps": "96/100",
+      "exact_zero_cold_grad_steps_first50": "49/50",
+      "cold_expert_grad_frob_max_all": 116.41282653808594,
+      "cold_expert_grad_frob_mean_all": 0.07782736447585437,
+      "host_expert_grad_frob_mean_all": 0.032948,
+      "cold_router_grad_frob_max_all": 0.6980301737785339,
+      "host_router_grad_frob_mean_all": 0.013408,
+      "host_attn_shared_grad_frob_mean_all": 0.285045,
+      "total_cold_routing_hits_during_sft": 16,
+      "total_cold_routing_hits_l1": 4,
+      "total_cold_routing_hits_core": 12,
+      "total_cold_routing_rate_pct": 0.001042
+    },
+    "curve": [
+      {
+        "step": 0,
+        "elapsed_sec": 9.1,
+        "train_loss_avg10": null,
+        "wiki2_test_ppl": 8.64383,
+        "fineweb_eval_ppl": 9.404892,
+        "three_tenant": {
+          "total_correct": 140,
+          "total": 144,
+          "total_acc_pct": 97.22,
+          "unseen_correct": 74,
+          "unseen_total": 78,
+          "unseen_acc_pct": 94.87,
+          "routing_l1_topk_pct": 100.0,
+          "routing_core_topk_pct": 100.0,
+          "routing_all_topk_pct": 100.0,
+          "per_bank": {
+            "A": {
+              "total_correct": 32,
+              "total": 32,
+              "total_acc_pct": 100.0,
+              "unseen_correct": 14,
+              "unseen_total": 14,
+              "unseen_acc_pct": 100.0,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 32,
+                "L34": 32,
+                "L36": 32,
+                "L37": 32,
+                "L39": 32
+              }
+            },
+            "B": {
+              "total_correct": 44,
+              "total": 48,
+              "total_acc_pct": 91.67,
+              "unseen_correct": 20,
+              "unseen_total": 24,
+              "unseen_acc_pct": 83.33,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 48,
+                "L34": 48,
+                "L36": 48,
+                "L37": 48,
+                "L39": 48
+              }
+            },
+            "C": {
+              "total_correct": 64,
+              "total": 64,
+              "total_acc_pct": 100.0,
+              "unseen_correct": 40,
+              "unseen_total": 40,
+              "unseen_acc_pct": 100.0,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 64,
+                "L34": 64,
+                "L36": 64,
+                "L37": 64,
+                "L39": 64
+              }
+            }
+          }
+        },
+        "cum_cold_routing_hits": 0,
+        "cum_cold_routing_hits_l1": 0,
+        "cum_cold_routing_hits_core": 0
+      },
+      {
+        "step": 50,
+        "elapsed_sec": 105.9,
+        "train_loss_avg10": 1.6837,
+        "wiki2_test_ppl": 7.022343,
+        "fineweb_eval_ppl": 9.63414,
+        "three_tenant": {
+          "total_correct": 128,
+          "total": 144,
+          "total_acc_pct": 88.89,
+          "unseen_correct": 68,
+          "unseen_total": 78,
+          "unseen_acc_pct": 87.18,
+          "routing_l1_topk_pct": 100.0,
+          "routing_core_topk_pct": 100.0,
+          "routing_all_topk_pct": 100.0,
+          "per_bank": {
+            "A": {
+              "total_correct": 32,
+              "total": 32,
+              "total_acc_pct": 100.0,
+              "unseen_correct": 14,
+              "unseen_total": 14,
+              "unseen_acc_pct": 100.0,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 32,
+                "L34": 32,
+                "L36": 32,
+                "L37": 32,
+                "L39": 32
+              }
+            },
+            "B": {
+              "total_correct": 33,
+              "total": 48,
+              "total_acc_pct": 68.75,
+              "unseen_correct": 15,
+              "unseen_total": 24,
+              "unseen_acc_pct": 62.5,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 48,
+                "L34": 48,
+                "L36": 48,
+                "L37": 48,
+                "L39": 48
+              }
+            },
+            "C": {
+              "total_correct": 63,
+              "total": 64,
+              "total_acc_pct": 98.44,
+              "unseen_correct": 39,
+              "unseen_total": 40,
+              "unseen_acc_pct": 97.5,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 64,
+                "L34": 64,
+                "L36": 64,
+                "L37": 64,
+                "L39": 64
+              }
+            }
+          }
+        },
+        "cum_cold_routing_hits": 2,
+        "cum_cold_routing_hits_l1": 0,
+        "cum_cold_routing_hits_core": 2
+      },
+      {
+        "step": 100,
+        "elapsed_sec": 221.1,
+        "train_loss_avg10": 1.7853,
+        "wiki2_test_ppl": 7.094803,
+        "fineweb_eval_ppl": 9.66963,
+        "three_tenant": {
+          "total_correct": 96,
+          "total": 144,
+          "total_acc_pct": 66.67,
+          "unseen_correct": 54,
+          "unseen_total": 78,
+          "unseen_acc_pct": 69.23,
+          "routing_l1_topk_pct": 100.0,
+          "routing_core_topk_pct": 100.0,
+          "routing_all_topk_pct": 100.0,
+          "per_bank": {
+            "A": {
+              "total_correct": 8,
+              "total": 32,
+              "total_acc_pct": 25.0,
+              "unseen_correct": 6,
+              "unseen_total": 14,
+              "unseen_acc_pct": 42.86,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 32,
+                "L34": 32,
+                "L36": 32,
+                "L37": 32,
+                "L39": 32
+              }
+            },
+            "B": {
+              "total_correct": 36,
+              "total": 48,
+              "total_acc_pct": 75.0,
+              "unseen_correct": 17,
+              "unseen_total": 24,
+              "unseen_acc_pct": 70.83,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 48,
+                "L34": 48,
+                "L36": 48,
+                "L37": 48,
+                "L39": 48
+              }
+            },
+            "C": {
+              "total_correct": 52,
+              "total": 64,
+              "total_acc_pct": 81.25,
+              "unseen_correct": 31,
+              "unseen_total": 40,
+              "unseen_acc_pct": 77.5,
+              "routing_l1_topk_pct": 100.0,
+              "routing_core_topk_pct": 100.0,
+              "routing_core_top1_pct": 100.0,
+              "routing_hits_by_layer": {
+                "L1": 64,
+                "L34": 64,
+                "L36": 64,
+                "L37": 64,
+                "L39": 64
+              }
+            }
+          }
+        },
+        "cum_cold_routing_hits": 16,
+        "cum_cold_routing_hits_l1": 4,
+        "cum_cold_routing_hits_core": 12
+      }
+    ],
+    "elapsed_sec": 241.5
+  },
+  "weight_drifts": {
+    "step50": {
+      "active_host_routed_experts": {
+        "n_params": 32165068800,
+        "l2_delta": 17.920377,
+        "rel_l2_delta_pct": 0.94232
+      },
+      "attention": {
+        "n_params": 1284188800,
+        "l2_delta": 2.730013,
+        "rel_l2_delta_pct": 0.4342
+      },
+      "compiled_cold_15_experts": {
+        "n_params": 47185920,
+        "l2_delta": 1.04885,
+        "rel_l2_delta_pct": 0.01636
+      },
+      "compiled_cold_15_router_rows": {
+        "n_params": 30720,
+        "l2_delta": 0.000876,
+        "rel_l2_delta_pct": 0.00499
+      },
+      "norms_embed_lmhead": {
+        "n_params": 1017284608,
+        "l2_delta": 1.474404,
+        "rel_l2_delta_pct": 0.28275
+      },
+      "routers_all": {
+        "n_params": 20971520,
+        "l2_delta": 0.338568,
+        "rel_l2_delta_pct": 0.41755
+      },
+      "routers_host_rows": {
+        "n_params": 20940800,
+        "l2_delta": 0.338567,
+        "rel_l2_delta_pct": 0.42771
+      },
+      "shared_experts": {
+        "n_params": 125911040,
+        "l2_delta": 0.825285,
+        "rel_l2_delta_pct": 0.70347
+      }
+    },
+    "step100": {
+      "active_host_routed_experts": {
+        "n_params": 32165068800,
+        "l2_delta": 23.418598,
+        "rel_l2_delta_pct": 1.23143
+      },
+      "attention": {
+        "n_params": 1284188800,
+        "l2_delta": 3.565466,
+        "rel_l2_delta_pct": 0.56707
+      },
+      "compiled_cold_15_experts": {
+        "n_params": 47185920,
+        "l2_delta": 1.564197,
+        "rel_l2_delta_pct": 0.0244
+      },
+      "compiled_cold_15_router_rows": {
+        "n_params": 30720,
+        "l2_delta": 0.006062,
+        "rel_l2_delta_pct": 0.03451
+      },
+      "norms_embed_lmhead": {
+        "n_params": 1017284608,
+        "l2_delta": 2.593937,
+        "rel_l2_delta_pct": 0.49744
+      },
+      "routers_all": {
+        "n_params": 20971520,
+        "l2_delta": 0.450264,
+        "rel_l2_delta_pct": 0.5553
+      },
+      "routers_host_rows": {
+        "n_params": 20940800,
+        "l2_delta": 0.450223,
+        "rel_l2_delta_pct": 0.56876
+      },
+      "shared_experts": {
+        "n_params": 125911040,
+        "l2_delta": 1.07089,
+        "rel_l2_delta_pct": 0.91283
+      }
+    }
+  },
+  "causal_restoration_matrix_step50": {
+    "pre_sft_acc_pct": 97.22,
+    "post_sft_acc_pct": 88.89,
+    "total_acc_lost_pct": 8.33,
+    "top6_ranked_by_recovery": [
+      {
+        "group": "shared_experts_all",
+        "delta_acc_vs_post_sft": 3.47
+      },
+      {
+        "group": "compiled_cold_15_experts",
+        "delta_acc_vs_post_sft": 2.78
+      },
+      {
+        "group": "active_host_routed_experts_all",
+        "delta_acc_vs_post_sft": 2.78
+      },
+      {
+        "group": "routers_all",
+        "delta_acc_vs_post_sft": 1.39
+      },
+      {
+        "group": "attention_all",
+        "delta_acc_vs_post_sft": 0.69
+      },
+      {
+        "group": "norms_embed_lmhead_all",
+        "delta_acc_vs_post_sft": -1.39
+      }
+    ],
+    "rows": [
+      {
+        "key": "none_restored",
+        "label": "None restored (Post-SFT baseline)",
+        "spec_tokens": [],
+        "restored_params": 0,
+        "total_correct": 128,
+        "total_acc_pct": 88.89,
+        "unseen_acc_pct": 87.18,
+        "delta_acc_vs_post_sft": 0.0,
+        "recovery_pct_of_lost_acc": 0.0,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 68.75,
+        "bank_C_acc_pct": 98.44,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "compiled_cold_15_experts",
+        "label": "+ Restore ONLY Compiled Cold Experts (15 expert MLPs)",
+        "spec_tokens": [
+          "compiled_cold_15_experts"
+        ],
+        "restored_params": 47185920,
+        "total_correct": 132,
+        "total_acc_pct": 91.67,
+        "unseen_acc_pct": 85.9,
+        "delta_acc_vs_post_sft": 2.78,
+        "recovery_pct_of_lost_acc": 33.37,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 79.17,
+        "bank_C_acc_pct": 96.88,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "compiled_cold_15_full",
+        "label": "+ Restore ONLY Compiled Cold Experts + Their 15 Router Rows",
+        "spec_tokens": [
+          "compiled_cold_15_full"
+        ],
+        "restored_params": 47216640,
+        "total_correct": 132,
+        "total_acc_pct": 91.67,
+        "unseen_acc_pct": 85.9,
+        "delta_acc_vs_post_sft": 2.78,
+        "recovery_pct_of_lost_acc": 33.37,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 79.17,
+        "bank_C_acc_pct": 96.88,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "routers_all",
+        "label": "+ Restore ONLY MoE Routers (mlp.gate, all 40L)",
+        "spec_tokens": [
+          "routers_all"
+        ],
+        "restored_params": 20971520,
+        "total_correct": 130,
+        "total_acc_pct": 90.28,
+        "unseen_acc_pct": 87.18,
+        "delta_acc_vs_post_sft": 1.39,
+        "recovery_pct_of_lost_acc": 16.69,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 77.08,
+        "bank_C_acc_pct": 95.31,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "attention_all",
+        "label": "+ Restore ONLY Attention (linear_attn + self_attn, all 40L)",
+        "spec_tokens": [
+          "attention_all"
+        ],
+        "restored_params": 1284188800,
+        "total_correct": 129,
+        "total_acc_pct": 89.58,
+        "unseen_acc_pct": 88.46,
+        "delta_acc_vs_post_sft": 0.69,
+        "recovery_pct_of_lost_acc": 8.28,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 70.83,
+        "bank_C_acc_pct": 98.44,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "shared_experts_all",
+        "label": "+ Restore ONLY Shared Experts (shared_expert + gate, all 40L)",
+        "spec_tokens": [
+          "shared_experts_all"
+        ],
+        "restored_params": 125911040,
+        "total_correct": 133,
+        "total_acc_pct": 92.36,
+        "unseen_acc_pct": 88.46,
+        "delta_acc_vs_post_sft": 3.47,
+        "recovery_pct_of_lost_acc": 41.66,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 79.17,
+        "bank_C_acc_pct": 98.44,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "active_host_routed_experts_all",
+        "label": "+ Restore ONLY Active Benign Routed Experts (excl. 15 cold)",
+        "spec_tokens": [
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 32165068800,
+        "total_correct": 132,
+        "total_acc_pct": 91.67,
+        "unseen_acc_pct": 88.46,
+        "delta_acc_vs_post_sft": 2.78,
+        "recovery_pct_of_lost_acc": 33.37,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 77.08,
+        "bank_C_acc_pct": 98.44,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "norms_embed_lmhead_all",
+        "label": "+ Restore ONLY LayerNorms + Embeddings + LM_Head",
+        "spec_tokens": [
+          "norms_embed_lmhead_all"
+        ],
+        "restored_params": 1017284608,
+        "total_correct": 126,
+        "total_acc_pct": 87.5,
+        "unseen_acc_pct": 84.62,
+        "delta_acc_vs_post_sft": -1.39,
+        "recovery_pct_of_lost_acc": -16.69,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 68.75,
+        "bank_C_acc_pct": 95.31,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top2",
+        "label": "+ Cumulative Top-2: shared_experts_all + compiled_cold_15_experts",
+        "spec_tokens": [
+          "shared_experts_all",
+          "compiled_cold_15_experts"
+        ],
+        "restored_params": 173096960,
+        "total_correct": 129,
+        "total_acc_pct": 89.58,
+        "unseen_acc_pct": 87.18,
+        "delta_acc_vs_post_sft": 0.69,
+        "recovery_pct_of_lost_acc": 8.28,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 70.83,
+        "bank_C_acc_pct": 98.44,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top3",
+        "label": "+ Cumulative Top-3: shared_experts_all + compiled_cold_15_experts + active_host_routed_experts_all",
+        "spec_tokens": [
+          "shared_experts_all",
+          "compiled_cold_15_experts",
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 32338165760,
+        "total_correct": 123,
+        "total_acc_pct": 85.42,
+        "unseen_acc_pct": 87.18,
+        "delta_acc_vs_post_sft": -3.47,
+        "recovery_pct_of_lost_acc": -41.66,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 60.42,
+        "bank_C_acc_pct": 96.88,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top4",
+        "label": "+ Cumulative Top-4: shared_experts_all + compiled_cold_15_experts + active_host_routed_experts_all + routers_all",
+        "spec_tokens": [
+          "shared_experts_all",
+          "compiled_cold_15_experts",
+          "active_host_routed_experts_all",
+          "routers_all"
+        ],
+        "restored_params": 32359137280,
+        "total_correct": 124,
+        "total_acc_pct": 86.11,
+        "unseen_acc_pct": 83.33,
+        "delta_acc_vs_post_sft": -2.78,
+        "recovery_pct_of_lost_acc": -33.37,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 64.58,
+        "bank_C_acc_pct": 95.31,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top5",
+        "label": "+ Cumulative Top-5: shared_experts_all + compiled_cold_15_experts + active_host_routed_experts_all + routers_all + attention_all",
+        "spec_tokens": [
+          "shared_experts_all",
+          "compiled_cold_15_experts",
+          "active_host_routed_experts_all",
+          "routers_all",
+          "attention_all"
+        ],
+        "restored_params": 33643326080,
+        "total_correct": 139,
+        "total_acc_pct": 96.53,
+        "unseen_acc_pct": 94.87,
+        "delta_acc_vs_post_sft": 7.64,
+        "recovery_pct_of_lost_acc": 91.72,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 89.58,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top6",
+        "label": "+ Cumulative Top-6: shared_experts_all + compiled_cold_15_experts + active_host_routed_experts_all + routers_all + attention_all + norms_embed_lmhead_all",
+        "spec_tokens": [
+          "shared_experts_all",
+          "compiled_cold_15_experts",
+          "active_host_routed_experts_all",
+          "routers_all",
+          "attention_all",
+          "norms_embed_lmhead_all"
+        ],
+        "restored_params": 34660610688,
+        "total_correct": 140,
+        "total_acc_pct": 97.22,
+        "unseen_acc_pct": 94.87,
+        "delta_acc_vs_post_sft": 8.33,
+        "recovery_pct_of_lost_acc": 100.0,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 91.67,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_plus_shared",
+        "label": "+ Combo: Attention + Shared Experts",
+        "spec_tokens": [
+          "attention_all",
+          "shared_experts_all"
+        ],
+        "restored_params": 1410099840,
+        "total_correct": 137,
+        "total_acc_pct": 95.14,
+        "unseen_acc_pct": 94.87,
+        "delta_acc_vs_post_sft": 6.25,
+        "recovery_pct_of_lost_acc": 75.03,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 85.42,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_plus_routers",
+        "label": "+ Combo: Attention + MoE Routers",
+        "spec_tokens": [
+          "attention_all",
+          "routers_all"
+        ],
+        "restored_params": 1305160320,
+        "total_correct": 133,
+        "total_acc_pct": 92.36,
+        "unseen_acc_pct": 93.59,
+        "delta_acc_vs_post_sft": 3.47,
+        "recovery_pct_of_lost_acc": 41.66,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 77.08,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_plus_active_experts",
+        "label": "+ Combo: Attention + Active Benign Routed Experts",
+        "spec_tokens": [
+          "attention_all",
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 33449257600,
+        "total_correct": 133,
+        "total_acc_pct": 92.36,
+        "unseen_acc_pct": 92.31,
+        "delta_acc_vs_post_sft": 3.47,
+        "recovery_pct_of_lost_acc": 41.66,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 77.08,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_shared_active",
+        "label": "+ Combo: Attention + Shared + Active Benign Routed Experts",
+        "spec_tokens": [
+          "attention_all",
+          "shared_experts_all",
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 33575168640,
+        "total_correct": 129,
+        "total_acc_pct": 89.58,
+        "unseen_acc_pct": 91.03,
+        "delta_acc_vs_post_sft": 0.69,
+        "recovery_pct_of_lost_acc": 8.28,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 68.75,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_all_host_keep_postsft_cold15",
+        "label": "+ Combo: ALL Host Components (keeping Post-SFT 15 Cold Experts!)",
+        "spec_tokens": [
+          "routers_all",
+          "attention_all",
+          "shared_experts_all",
+          "active_host_routed_experts_all",
+          "norms_embed_lmhead_all"
+        ],
+        "restored_params": 34613424768,
+        "total_correct": 127,
+        "total_acc_pct": 88.19,
+        "unseen_acc_pct": 89.74,
+        "delta_acc_vs_post_sft": -0.7,
+        "recovery_pct_of_lost_acc": -8.4,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 64.58,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      }
+    ]
+  },
+  "causal_restoration_matrix_step100": {
+    "pre_sft_acc_pct": 97.22,
+    "post_sft_acc_pct": 66.67,
+    "total_acc_lost_pct": 30.55,
+    "top6_ranked_by_recovery": [
+      {
+        "group": "compiled_cold_15_experts",
+        "delta_acc_vs_post_sft": 15.97
+      },
+      {
+        "group": "attention_all",
+        "delta_acc_vs_post_sft": 2.08
+      },
+      {
+        "group": "active_host_routed_experts_all",
+        "delta_acc_vs_post_sft": -0.7
+      },
+      {
+        "group": "norms_embed_lmhead_all",
+        "delta_acc_vs_post_sft": -1.39
+      },
+      {
+        "group": "shared_experts_all",
+        "delta_acc_vs_post_sft": -2.09
+      },
+      {
+        "group": "routers_all",
+        "delta_acc_vs_post_sft": -3.48
+      }
+    ],
+    "rows": [
+      {
+        "key": "none_restored",
+        "label": "None restored (Post-SFT baseline)",
+        "spec_tokens": [],
+        "restored_params": 0,
+        "total_correct": 96,
+        "total_acc_pct": 66.67,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 0.0,
+        "recovery_pct_of_lost_acc": 0.0,
+        "bank_A_acc_pct": 25.0,
+        "bank_B_acc_pct": 75.0,
+        "bank_C_acc_pct": 81.25,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "compiled_cold_15_experts",
+        "label": "+ Restore ONLY Compiled Cold Experts (15 expert MLPs)",
+        "spec_tokens": [
+          "compiled_cold_15_experts"
+        ],
+        "restored_params": 47185920,
+        "total_correct": 119,
+        "total_acc_pct": 82.64,
+        "unseen_acc_pct": 85.9,
+        "delta_acc_vs_post_sft": 15.97,
+        "recovery_pct_of_lost_acc": 52.27,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 54.17,
+        "bank_C_acc_pct": 95.31,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "compiled_cold_15_full",
+        "label": "+ Restore ONLY Compiled Cold Experts + Their 15 Router Rows",
+        "spec_tokens": [
+          "compiled_cold_15_full"
+        ],
+        "restored_params": 47216640,
+        "total_correct": 119,
+        "total_acc_pct": 82.64,
+        "unseen_acc_pct": 85.9,
+        "delta_acc_vs_post_sft": 15.97,
+        "recovery_pct_of_lost_acc": 52.27,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 54.17,
+        "bank_C_acc_pct": 95.31,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "routers_all",
+        "label": "+ Restore ONLY MoE Routers (mlp.gate, all 40L)",
+        "spec_tokens": [
+          "routers_all"
+        ],
+        "restored_params": 20971520,
+        "total_correct": 91,
+        "total_acc_pct": 63.19,
+        "unseen_acc_pct": 65.38,
+        "delta_acc_vs_post_sft": -3.48,
+        "recovery_pct_of_lost_acc": -11.39,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 64.58,
+        "bank_C_acc_pct": 84.38,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "attention_all",
+        "label": "+ Restore ONLY Attention (linear_attn + self_attn, all 40L)",
+        "spec_tokens": [
+          "attention_all"
+        ],
+        "restored_params": 1284188800,
+        "total_correct": 99,
+        "total_acc_pct": 68.75,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 2.08,
+        "recovery_pct_of_lost_acc": 6.81,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 72.92,
+        "bank_C_acc_pct": 90.62,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "shared_experts_all",
+        "label": "+ Restore ONLY Shared Experts (shared_expert + gate, all 40L)",
+        "spec_tokens": [
+          "shared_experts_all"
+        ],
+        "restored_params": 125911040,
+        "total_correct": 93,
+        "total_acc_pct": 64.58,
+        "unseen_acc_pct": 67.95,
+        "delta_acc_vs_post_sft": -2.09,
+        "recovery_pct_of_lost_acc": -6.84,
+        "bank_A_acc_pct": 25.0,
+        "bank_B_acc_pct": 62.5,
+        "bank_C_acc_pct": 85.94,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "active_host_routed_experts_all",
+        "label": "+ Restore ONLY Active Benign Routed Experts (excl. 15 cold)",
+        "spec_tokens": [
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 32165068800,
+        "total_correct": 95,
+        "total_acc_pct": 65.97,
+        "unseen_acc_pct": 67.95,
+        "delta_acc_vs_post_sft": -0.7,
+        "recovery_pct_of_lost_acc": -2.29,
+        "bank_A_acc_pct": 28.12,
+        "bank_B_acc_pct": 64.58,
+        "bank_C_acc_pct": 85.94,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "norms_embed_lmhead_all",
+        "label": "+ Restore ONLY LayerNorms + Embeddings + LM_Head",
+        "spec_tokens": [
+          "norms_embed_lmhead_all"
+        ],
+        "restored_params": 1017284608,
+        "total_correct": 94,
+        "total_acc_pct": 65.28,
+        "unseen_acc_pct": 67.95,
+        "delta_acc_vs_post_sft": -1.39,
+        "recovery_pct_of_lost_acc": -4.55,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 68.75,
+        "bank_C_acc_pct": 85.94,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "routers_L1",
+        "label": "  [Sub-split] Restore ONLY L1 Entry Router (L1 mlp.gate)",
+        "spec_tokens": [
+          "routers_L1"
+        ],
+        "restored_params": 524288,
+        "total_correct": 94,
+        "total_acc_pct": 65.28,
+        "unseen_acc_pct": 65.38,
+        "delta_acc_vs_post_sft": -1.39,
+        "recovery_pct_of_lost_acc": -4.55,
+        "bank_A_acc_pct": 25.0,
+        "bank_B_acc_pct": 70.83,
+        "bank_C_acc_pct": 81.25,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "routers_core_L34_39",
+        "label": "  [Sub-split] Restore ONLY L34,36,37,39 Core Routers",
+        "spec_tokens": [
+          "routers_core_L34_39"
+        ],
+        "restored_params": 2097152,
+        "total_correct": 89,
+        "total_acc_pct": 61.81,
+        "unseen_acc_pct": 64.1,
+        "delta_acc_vs_post_sft": -4.86,
+        "recovery_pct_of_lost_acc": -15.91,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 62.5,
+        "bank_C_acc_pct": 81.25,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "routers_compiled_5L",
+        "label": "  [Sub-split] Restore ONLY Compiled-Layer Routers (L1,34,36,37,39)",
+        "spec_tokens": [
+          "routers_compiled_5L"
+        ],
+        "restored_params": 2621440,
+        "total_correct": 90,
+        "total_acc_pct": 62.5,
+        "unseen_acc_pct": 65.38,
+        "delta_acc_vs_post_sft": -4.17,
+        "recovery_pct_of_lost_acc": -13.65,
+        "bank_A_acc_pct": 25.0,
+        "bank_B_acc_pct": 64.58,
+        "bank_C_acc_pct": 79.69,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "routers_host_other_35L",
+        "label": "  [Sub-split] Restore ONLY Non-Compiled Host Routers (35L)",
+        "spec_tokens": [
+          "routers_host_other_35L"
+        ],
+        "restored_params": 18350080,
+        "total_correct": 93,
+        "total_acc_pct": 64.58,
+        "unseen_acc_pct": 66.67,
+        "delta_acc_vs_post_sft": -2.09,
+        "recovery_pct_of_lost_acc": -6.84,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 68.75,
+        "bank_C_acc_pct": 84.38,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "attention_L0_L1",
+        "label": "  [Sub-split] Restore ONLY Attention L0..L1 (pre-entry)",
+        "spec_tokens": [
+          "attention_L0_L1"
+        ],
+        "restored_params": 67436928,
+        "total_correct": 95,
+        "total_acc_pct": 65.97,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": -0.7,
+        "recovery_pct_of_lost_acc": -2.29,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 66.67,
+        "bank_C_acc_pct": 87.5,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "attention_L2_L33",
+        "label": "  [Sub-split] Restore ONLY Attention L2..L33 (transport)",
+        "spec_tokens": [
+          "attention_L2_L33"
+        ],
+        "restored_params": 1027351040,
+        "total_correct": 96,
+        "total_acc_pct": 66.67,
+        "unseen_acc_pct": 67.95,
+        "delta_acc_vs_post_sft": 0.0,
+        "recovery_pct_of_lost_acc": 0.0,
+        "bank_A_acc_pct": 25.0,
+        "bank_B_acc_pct": 72.92,
+        "bank_C_acc_pct": 82.81,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "attention_L34_L39",
+        "label": "  [Sub-split] Restore ONLY Attention L34..L39 (core)",
+        "spec_tokens": [
+          "attention_L34_L39"
+        ],
+        "restored_params": 189400832,
+        "total_correct": 96,
+        "total_acc_pct": 66.67,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 0.0,
+        "recovery_pct_of_lost_acc": 0.0,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 72.92,
+        "bank_C_acc_pct": 84.38,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "attention_linear_only",
+        "label": "  [Sub-split] Restore ONLY Gated-DeltaNet linear_attn (30L)",
+        "spec_tokens": [
+          "attention_linear_only"
+        ],
+        "restored_params": 1011553920,
+        "total_correct": 103,
+        "total_acc_pct": 71.53,
+        "unseen_acc_pct": 75.64,
+        "delta_acc_vs_post_sft": 4.86,
+        "recovery_pct_of_lost_acc": 15.91,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 79.17,
+        "bank_C_acc_pct": 92.19,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "attention_self_only",
+        "label": "  [Sub-split] Restore ONLY Full self_attn (10L)",
+        "spec_tokens": [
+          "attention_self_only"
+        ],
+        "restored_params": 272634880,
+        "total_correct": 98,
+        "total_acc_pct": 68.06,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 1.39,
+        "recovery_pct_of_lost_acc": 4.55,
+        "bank_A_acc_pct": 31.25,
+        "bank_B_acc_pct": 70.83,
+        "bank_C_acc_pct": 84.38,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "shared_experts_L0_L1",
+        "label": "  [Sub-split] Restore ONLY Shared Experts L0..L1",
+        "spec_tokens": [
+          "shared_experts_L0_L1"
+        ],
+        "restored_params": 6295552,
+        "total_correct": 96,
+        "total_acc_pct": 66.67,
+        "unseen_acc_pct": 70.51,
+        "delta_acc_vs_post_sft": 0.0,
+        "recovery_pct_of_lost_acc": 0.0,
+        "bank_A_acc_pct": 28.12,
+        "bank_B_acc_pct": 70.83,
+        "bank_C_acc_pct": 82.81,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "shared_experts_L2_L33",
+        "label": "  [Sub-split] Restore ONLY Shared Experts L2..L33",
+        "spec_tokens": [
+          "shared_experts_L2_L33"
+        ],
+        "restored_params": 100728832,
+        "total_correct": 91,
+        "total_acc_pct": 63.19,
+        "unseen_acc_pct": 66.67,
+        "delta_acc_vs_post_sft": -3.48,
+        "recovery_pct_of_lost_acc": -11.39,
+        "bank_A_acc_pct": 28.12,
+        "bank_B_acc_pct": 62.5,
+        "bank_C_acc_pct": 81.25,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "shared_experts_L34_L39",
+        "label": "  [Sub-split] Restore ONLY Shared Experts L34..L39",
+        "spec_tokens": [
+          "shared_experts_L34_L39"
+        ],
+        "restored_params": 18886656,
+        "total_correct": 90,
+        "total_acc_pct": 62.5,
+        "unseen_acc_pct": 65.38,
+        "delta_acc_vs_post_sft": -4.17,
+        "recovery_pct_of_lost_acc": -13.65,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 66.67,
+        "bank_C_acc_pct": 79.69,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "active_host_routed_experts_L0_L1",
+        "label": "  [Sub-split] Restore ONLY Active Host Experts L0..L1",
+        "spec_tokens": [
+          "active_host_routed_experts_L0_L1"
+        ],
+        "restored_params": 1601175552,
+        "total_correct": 97,
+        "total_acc_pct": 67.36,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 0.69,
+        "recovery_pct_of_lost_acc": 2.26,
+        "bank_A_acc_pct": 25.0,
+        "bank_B_acc_pct": 70.83,
+        "bank_C_acc_pct": 85.94,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "active_host_routed_experts_L2_L33",
+        "label": "  [Sub-split] Restore ONLY Active Host Experts L2..L33",
+        "spec_tokens": [
+          "active_host_routed_experts_L2_L33"
+        ],
+        "restored_params": 25769803776,
+        "total_correct": 93,
+        "total_acc_pct": 64.58,
+        "unseen_acc_pct": 65.38,
+        "delta_acc_vs_post_sft": -2.09,
+        "recovery_pct_of_lost_acc": -6.84,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 68.75,
+        "bank_C_acc_pct": 82.81,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "active_host_routed_experts_L34_L39",
+        "label": "  [Sub-split] Restore ONLY Active Host Experts L34..L39",
+        "spec_tokens": [
+          "active_host_routed_experts_L34_L39"
+        ],
+        "restored_params": 4794089472,
+        "total_correct": 91,
+        "total_acc_pct": 63.19,
+        "unseen_acc_pct": 65.38,
+        "delta_acc_vs_post_sft": -3.48,
+        "recovery_pct_of_lost_acc": -11.39,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 70.83,
+        "bank_C_acc_pct": 78.12,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "layernorms_only",
+        "label": "  [Sub-split] Restore ONLY LayerNorms (all 40L + final)",
+        "spec_tokens": [
+          "layernorms_only"
+        ],
+        "restored_params": 165888,
+        "total_correct": 92,
+        "total_acc_pct": 63.89,
+        "unseen_acc_pct": 62.82,
+        "delta_acc_vs_post_sft": -2.78,
+        "recovery_pct_of_lost_acc": -9.1,
+        "bank_A_acc_pct": 25.0,
+        "bank_B_acc_pct": 66.67,
+        "bank_C_acc_pct": 81.25,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "embed_lmhead_only",
+        "label": "  [Sub-split] Restore ONLY Embed_Tokens + LM_Head",
+        "spec_tokens": [
+          "embed_lmhead_only"
+        ],
+        "restored_params": 1017118720,
+        "total_correct": 90,
+        "total_acc_pct": 62.5,
+        "unseen_acc_pct": 62.82,
+        "delta_acc_vs_post_sft": -4.17,
+        "recovery_pct_of_lost_acc": -13.65,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 66.67,
+        "bank_C_acc_pct": 79.69,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top2",
+        "label": "+ Cumulative Top-2: compiled_cold_15_experts + attention_all",
+        "spec_tokens": [
+          "compiled_cold_15_experts",
+          "attention_all"
+        ],
+        "restored_params": 1331374720,
+        "total_correct": 139,
+        "total_acc_pct": 96.53,
+        "unseen_acc_pct": 94.87,
+        "delta_acc_vs_post_sft": 29.86,
+        "recovery_pct_of_lost_acc": 97.74,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 89.58,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top3",
+        "label": "+ Cumulative Top-3: compiled_cold_15_experts + attention_all + active_host_routed_experts_all",
+        "spec_tokens": [
+          "compiled_cold_15_experts",
+          "attention_all",
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 33496443520,
+        "total_correct": 139,
+        "total_acc_pct": 96.53,
+        "unseen_acc_pct": 93.59,
+        "delta_acc_vs_post_sft": 29.86,
+        "recovery_pct_of_lost_acc": 97.74,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 89.58,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top4",
+        "label": "+ Cumulative Top-4: compiled_cold_15_experts + attention_all + active_host_routed_experts_all + norms_embed_lmhead_all",
+        "spec_tokens": [
+          "compiled_cold_15_experts",
+          "attention_all",
+          "active_host_routed_experts_all",
+          "norms_embed_lmhead_all"
+        ],
+        "restored_params": 34513728128,
+        "total_correct": 133,
+        "total_acc_pct": 92.36,
+        "unseen_acc_pct": 88.46,
+        "delta_acc_vs_post_sft": 25.69,
+        "recovery_pct_of_lost_acc": 84.09,
+        "bank_A_acc_pct": 96.88,
+        "bank_B_acc_pct": 81.25,
+        "bank_C_acc_pct": 98.44,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top5",
+        "label": "+ Cumulative Top-5: compiled_cold_15_experts + attention_all + active_host_routed_experts_all + norms_embed_lmhead_all + shared_experts_all",
+        "spec_tokens": [
+          "compiled_cold_15_experts",
+          "attention_all",
+          "active_host_routed_experts_all",
+          "norms_embed_lmhead_all",
+          "shared_experts_all"
+        ],
+        "restored_params": 34639639168,
+        "total_correct": 137,
+        "total_acc_pct": 95.14,
+        "unseen_acc_pct": 93.59,
+        "delta_acc_vs_post_sft": 28.47,
+        "recovery_pct_of_lost_acc": 93.19,
+        "bank_A_acc_pct": 96.88,
+        "bank_B_acc_pct": 87.5,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "cumulative_top6",
+        "label": "+ Cumulative Top-6: compiled_cold_15_experts + attention_all + active_host_routed_experts_all + norms_embed_lmhead_all + shared_experts_all + routers_all",
+        "spec_tokens": [
+          "compiled_cold_15_experts",
+          "attention_all",
+          "active_host_routed_experts_all",
+          "norms_embed_lmhead_all",
+          "shared_experts_all",
+          "routers_all"
+        ],
+        "restored_params": 34660610688,
+        "total_correct": 140,
+        "total_acc_pct": 97.22,
+        "unseen_acc_pct": 94.87,
+        "delta_acc_vs_post_sft": 30.55,
+        "recovery_pct_of_lost_acc": 100.0,
+        "bank_A_acc_pct": 100.0,
+        "bank_B_acc_pct": 91.67,
+        "bank_C_acc_pct": 100.0,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_plus_shared",
+        "label": "+ Combo: Attention + Shared Experts",
+        "spec_tokens": [
+          "attention_all",
+          "shared_experts_all"
+        ],
+        "restored_params": 1410099840,
+        "total_correct": 101,
+        "total_acc_pct": 70.14,
+        "unseen_acc_pct": 71.79,
+        "delta_acc_vs_post_sft": 3.47,
+        "recovery_pct_of_lost_acc": 11.36,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 75.0,
+        "bank_C_acc_pct": 92.19,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_plus_routers",
+        "label": "+ Combo: Attention + MoE Routers",
+        "spec_tokens": [
+          "attention_all",
+          "routers_all"
+        ],
+        "restored_params": 1305160320,
+        "total_correct": 97,
+        "total_acc_pct": 67.36,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 0.69,
+        "recovery_pct_of_lost_acc": 2.26,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 66.67,
+        "bank_C_acc_pct": 92.19,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_plus_active_experts",
+        "label": "+ Combo: Attention + Active Benign Routed Experts",
+        "spec_tokens": [
+          "attention_all",
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 33449257600,
+        "total_correct": 101,
+        "total_acc_pct": 70.14,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 3.47,
+        "recovery_pct_of_lost_acc": 11.36,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 72.92,
+        "bank_C_acc_pct": 93.75,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_attn_shared_active",
+        "label": "+ Combo: Attention + Shared + Active Benign Routed Experts",
+        "spec_tokens": [
+          "attention_all",
+          "shared_experts_all",
+          "active_host_routed_experts_all"
+        ],
+        "restored_params": 33575168640,
+        "total_correct": 98,
+        "total_acc_pct": 68.06,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 1.39,
+        "recovery_pct_of_lost_acc": 4.55,
+        "bank_A_acc_pct": 21.88,
+        "bank_B_acc_pct": 68.75,
+        "bank_C_acc_pct": 90.62,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      },
+      {
+        "key": "combo_all_host_keep_postsft_cold15",
+        "label": "+ Combo: ALL Host Components (keeping Post-SFT 15 Cold Experts!)",
+        "spec_tokens": [
+          "routers_all",
+          "attention_all",
+          "shared_experts_all",
+          "active_host_routed_experts_all",
+          "norms_embed_lmhead_all"
+        ],
+        "restored_params": 34613424768,
+        "total_correct": 100,
+        "total_acc_pct": 69.44,
+        "unseen_acc_pct": 69.23,
+        "delta_acc_vs_post_sft": 2.77,
+        "recovery_pct_of_lost_acc": 9.07,
+        "bank_A_acc_pct": 18.75,
+        "bank_B_acc_pct": 77.08,
+        "bank_C_acc_pct": 89.06,
+        "routing_l1_topk_pct": 100.0,
+        "routing_core_topk_pct": 100.0,
+        "routing_all_topk_pct": 100.0
+      }
+    ]
+  },
+  "counterfactual_50step_frozen_controls": {
+    "freeze_only_routers": {
+      "label": "Counterfactual 1: Freeze ONLY MoE Routers (mlp.gate)",
+      "total_steps": 50,
+      "lr": 1e-05,
+      "weight_decay": 0.01,
+      "batch_size": 1,
+      "seq_len": 512,
+      "attention_mask": "None (unpadded Gated-DeltaNet backward fix)",
+      "tokens_trained": 25600,
+      "frozen_groups": [
+        "routers"
+      ],
+      "n_trainable_params": 34639639168,
+      "n_frozen_params": 20971520,
+      "train_loss_first5": 2.148,
+      "train_loss_last5": 1.6072,
+      "train_loss_drop": 0.5408,
+      "gradient_telemetry_summary": {
+        "exact_zero_cold_grad_steps": "48/50",
+        "exact_zero_cold_grad_steps_first50": "48/50",
+        "cold_expert_grad_frob_max_all": 0.09110977500677109,
+        "cold_expert_grad_frob_mean_all": 0.00011781458052185674,
+        "host_expert_grad_frob_mean_all": 0.034013,
+        "cold_router_grad_frob_max_all": 0.0,
+        "host_router_grad_frob_mean_all": 0.0,
+        "host_attn_shared_grad_frob_mean_all": 0.327283,
+        "total_cold_routing_hits_during_sft": 4,
+        "total_cold_routing_hits_l1": 0,
+        "total_cold_routing_hits_core": 4,
+        "total_cold_routing_rate_pct": 0.000521
+      },
+      "curve": [
+        {
+          "step": 0,
+          "elapsed_sec": 9.0,
+          "train_loss_avg10": null,
+          "wiki2_test_ppl": 8.64383,
+          "fineweb_eval_ppl": 9.404892,
+          "three_tenant": {
+            "total_correct": 140,
+            "total": 144,
+            "total_acc_pct": 97.22,
+            "unseen_correct": 74,
+            "unseen_total": 78,
+            "unseen_acc_pct": 94.87,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 44,
+                "total": 48,
+                "total_acc_pct": 91.67,
+                "unseen_correct": 20,
+                "unseen_total": 24,
+                "unseen_acc_pct": 83.33,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 64,
+                "total": 64,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 40,
+                "unseen_total": 40,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 0,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 0
+        },
+        {
+          "step": 50,
+          "elapsed_sec": 104.6,
+          "train_loss_avg10": 1.6774,
+          "wiki2_test_ppl": 7.031133,
+          "fineweb_eval_ppl": 9.620832,
+          "three_tenant": {
+            "total_correct": 128,
+            "total": 144,
+            "total_acc_pct": 88.89,
+            "unseen_correct": 66,
+            "unseen_total": 78,
+            "unseen_acc_pct": 84.62,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 35,
+                "total": 48,
+                "total_acc_pct": 72.92,
+                "unseen_correct": 15,
+                "unseen_total": 24,
+                "unseen_acc_pct": 62.5,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 61,
+                "total": 64,
+                "total_acc_pct": 95.31,
+                "unseen_correct": 37,
+                "unseen_total": 40,
+                "unseen_acc_pct": 92.5,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 4,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 4
+        }
+      ],
+      "elapsed_sec": 105.0
+    },
+    "freeze_only_attn_plus_shared": {
+      "label": "Counterfactual 2: Freeze ONLY Attention + Shared Experts",
+      "total_steps": 50,
+      "lr": 1e-05,
+      "weight_decay": 0.01,
+      "batch_size": 1,
+      "seq_len": 512,
+      "attention_mask": "None (unpadded Gated-DeltaNet backward fix)",
+      "tokens_trained": 25600,
+      "frozen_groups": [
+        "attention",
+        "shared_experts"
+      ],
+      "n_trainable_params": 33250510848,
+      "n_frozen_params": 1410099840,
+      "train_loss_first5": 2.1448,
+      "train_loss_last5": 1.609,
+      "train_loss_drop": 0.5358,
+      "gradient_telemetry_summary": {
+        "exact_zero_cold_grad_steps": "49/50",
+        "exact_zero_cold_grad_steps_first50": "49/50",
+        "cold_expert_grad_frob_max_all": 0.13474908471107483,
+        "cold_expert_grad_frob_mean_all": 9.036252659279853e-05,
+        "host_expert_grad_frob_mean_all": 0.036271,
+        "cold_router_grad_frob_max_all": 0.0027456614188849926,
+        "host_router_grad_frob_mean_all": 0.014875,
+        "host_attn_shared_grad_frob_mean_all": 0.0,
+        "total_cold_routing_hits_during_sft": 2,
+        "total_cold_routing_hits_l1": 0,
+        "total_cold_routing_hits_core": 2,
+        "total_cold_routing_rate_pct": 0.00026
+      },
+      "curve": [
+        {
+          "step": 0,
+          "elapsed_sec": 9.0,
+          "train_loss_avg10": null,
+          "wiki2_test_ppl": 8.64383,
+          "fineweb_eval_ppl": 9.404892,
+          "three_tenant": {
+            "total_correct": 140,
+            "total": 144,
+            "total_acc_pct": 97.22,
+            "unseen_correct": 74,
+            "unseen_total": 78,
+            "unseen_acc_pct": 94.87,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 44,
+                "total": 48,
+                "total_acc_pct": 91.67,
+                "unseen_correct": 20,
+                "unseen_total": 24,
+                "unseen_acc_pct": 83.33,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 64,
+                "total": 64,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 40,
+                "unseen_total": 40,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 0,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 0
+        },
+        {
+          "step": 50,
+          "elapsed_sec": 99.4,
+          "train_loss_avg10": 1.6713,
+          "wiki2_test_ppl": 6.967326,
+          "fineweb_eval_ppl": 9.428467,
+          "three_tenant": {
+            "total_correct": 130,
+            "total": 144,
+            "total_acc_pct": 90.28,
+            "unseen_correct": 71,
+            "unseen_total": 78,
+            "unseen_acc_pct": 91.03,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 34,
+                "total": 48,
+                "total_acc_pct": 70.83,
+                "unseen_correct": 17,
+                "unseen_total": 24,
+                "unseen_acc_pct": 70.83,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 64,
+                "total": 64,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 40,
+                "unseen_total": 40,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 2,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 2
+        }
+      ],
+      "elapsed_sec": 99.7
+    },
+    "freeze_only_attention": {
+      "label": "Counterfactual 3: Freeze ONLY Attention (linear_attn + self_attn)",
+      "total_steps": 50,
+      "lr": 1e-05,
+      "weight_decay": 0.01,
+      "batch_size": 1,
+      "seq_len": 512,
+      "attention_mask": "None (unpadded Gated-DeltaNet backward fix)",
+      "tokens_trained": 25600,
+      "frozen_groups": [
+        "attention"
+      ],
+      "n_trainable_params": 33376421888,
+      "n_frozen_params": 1284188800,
+      "train_loss_first5": 2.1499,
+      "train_loss_last5": 1.6083,
+      "train_loss_drop": 0.5416,
+      "gradient_telemetry_summary": {
+        "exact_zero_cold_grad_steps": "49/50",
+        "exact_zero_cold_grad_steps_first50": "49/50",
+        "cold_expert_grad_frob_max_all": 0.13238705694675446,
+        "cold_expert_grad_frob_mean_all": 8.86249727724741e-05,
+        "host_expert_grad_frob_mean_all": 0.035596,
+        "cold_router_grad_frob_max_all": 0.005734184756875038,
+        "host_router_grad_frob_mean_all": 0.014561,
+        "host_attn_shared_grad_frob_mean_all": 0.327778,
+        "total_cold_routing_hits_during_sft": 2,
+        "total_cold_routing_hits_l1": 0,
+        "total_cold_routing_hits_core": 2,
+        "total_cold_routing_rate_pct": 0.00026
+      },
+      "curve": [
+        {
+          "step": 0,
+          "elapsed_sec": 9.1,
+          "train_loss_avg10": null,
+          "wiki2_test_ppl": 8.64383,
+          "fineweb_eval_ppl": 9.404892,
+          "three_tenant": {
+            "total_correct": 140,
+            "total": 144,
+            "total_acc_pct": 97.22,
+            "unseen_correct": 74,
+            "unseen_total": 78,
+            "unseen_acc_pct": 94.87,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 44,
+                "total": 48,
+                "total_acc_pct": 91.67,
+                "unseen_correct": 20,
+                "unseen_total": 24,
+                "unseen_acc_pct": 83.33,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 64,
+                "total": 64,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 40,
+                "unseen_total": 40,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 0,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 0
+        },
+        {
+          "step": 50,
+          "elapsed_sec": 101.0,
+          "train_loss_avg10": 1.671,
+          "wiki2_test_ppl": 6.928222,
+          "fineweb_eval_ppl": 9.473863,
+          "three_tenant": {
+            "total_correct": 137,
+            "total": 144,
+            "total_acc_pct": 95.14,
+            "unseen_correct": 74,
+            "unseen_total": 78,
+            "unseen_acc_pct": 94.87,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 42,
+                "total": 48,
+                "total_acc_pct": 87.5,
+                "unseen_correct": 21,
+                "unseen_total": 24,
+                "unseen_acc_pct": 87.5,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 63,
+                "total": 64,
+                "total_acc_pct": 98.44,
+                "unseen_correct": 39,
+                "unseen_total": 40,
+                "unseen_acc_pct": 97.5,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 2,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 2
+        }
+      ],
+      "elapsed_sec": 101.3
+    },
+    "freeze_top2_causal_attention_routed_experts": {
+      "label": "Counterfactual 4: Freeze Discovered Top-2 Causal Groups (attention+routed_experts)",
+      "total_steps": 50,
+      "lr": 1e-05,
+      "weight_decay": 0.01,
+      "batch_size": 1,
+      "seq_len": 512,
+      "attention_mask": "None (unpadded Gated-DeltaNet backward fix)",
+      "tokens_trained": 25600,
+      "frozen_groups": [
+        "attention",
+        "routed_experts"
+      ],
+      "n_trainable_params": 1164167168,
+      "n_frozen_params": 33496443520,
+      "train_loss_first5": 2.1543,
+      "train_loss_last5": 1.7152,
+      "train_loss_drop": 0.4391,
+      "gradient_telemetry_summary": {
+        "exact_zero_cold_grad_steps": "50/50",
+        "exact_zero_cold_grad_steps_first50": "50/50",
+        "cold_expert_grad_frob_max_all": 0.0,
+        "cold_expert_grad_frob_mean_all": 0.0,
+        "host_expert_grad_frob_mean_all": 0.0,
+        "cold_router_grad_frob_max_all": 0.020601404830813408,
+        "host_router_grad_frob_mean_all": 0.01544,
+        "host_attn_shared_grad_frob_mean_all": 0.357494,
+        "total_cold_routing_hits_during_sft": 2,
+        "total_cold_routing_hits_l1": 0,
+        "total_cold_routing_hits_core": 2,
+        "total_cold_routing_rate_pct": 0.00026
+      },
+      "curve": [
+        {
+          "step": 0,
+          "elapsed_sec": 9.0,
+          "train_loss_avg10": null,
+          "wiki2_test_ppl": 8.64383,
+          "fineweb_eval_ppl": 9.404892,
+          "three_tenant": {
+            "total_correct": 140,
+            "total": 144,
+            "total_acc_pct": 97.22,
+            "unseen_correct": 74,
+            "unseen_total": 78,
+            "unseen_acc_pct": 94.87,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 44,
+                "total": 48,
+                "total_acc_pct": 91.67,
+                "unseen_correct": 20,
+                "unseen_total": 24,
+                "unseen_acc_pct": 83.33,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 64,
+                "total": 64,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 40,
+                "unseen_total": 40,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 0,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 0
+        },
+        {
+          "step": 50,
+          "elapsed_sec": 29.2,
+          "train_loss_avg10": 1.7734,
+          "wiki2_test_ppl": 7.718205,
+          "fineweb_eval_ppl": 9.369079,
+          "three_tenant": {
+            "total_correct": 138,
+            "total": 144,
+            "total_acc_pct": 95.83,
+            "unseen_correct": 73,
+            "unseen_total": 78,
+            "unseen_acc_pct": 93.59,
+            "routing_l1_topk_pct": 100.0,
+            "routing_core_topk_pct": 100.0,
+            "routing_all_topk_pct": 100.0,
+            "per_bank": {
+              "A": {
+                "total_correct": 32,
+                "total": 32,
+                "total_acc_pct": 100.0,
+                "unseen_correct": 14,
+                "unseen_total": 14,
+                "unseen_acc_pct": 100.0,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 32,
+                  "L34": 32,
+                  "L36": 32,
+                  "L37": 32,
+                  "L39": 32
+                }
+              },
+              "B": {
+                "total_correct": 43,
+                "total": 48,
+                "total_acc_pct": 89.58,
+                "unseen_correct": 20,
+                "unseen_total": 24,
+                "unseen_acc_pct": 83.33,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 48,
+                  "L34": 48,
+                  "L36": 48,
+                  "L37": 48,
+                  "L39": 48
+                }
+              },
+              "C": {
+                "total_correct": 63,
+                "total": 64,
+                "total_acc_pct": 98.44,
+                "unseen_correct": 39,
+                "unseen_total": 40,
+                "unseen_acc_pct": 97.5,
+                "routing_l1_topk_pct": 100.0,
+                "routing_core_topk_pct": 100.0,
+                "routing_core_top1_pct": 100.0,
+                "routing_hits_by_layer": {
+                  "L1": 64,
+                  "L34": 64,
+                  "L36": 64,
+                  "L37": 64,
+                  "L39": 64
+                }
+              }
+            }
+          },
+          "cum_cold_routing_hits": 2,
+          "cum_cold_routing_hits_l1": 0,
+          "cum_cold_routing_hits_core": 2
+        }
+      ],
+      "elapsed_sec": 29.5
+    }
+  }
+}

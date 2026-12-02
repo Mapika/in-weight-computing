@@ -1,0 +1,43 @@
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model weights, checkpoints, and large binaries (never commit to git)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+*.parquet
+*.arrow
+*.tar.gz
+*.zip
+checkpoints/
+weights/
+hf_cache/
+
+# Generated local reproduction outputs
+verified_tables.json
+verified_tables_summary.md
+scan_report.json
+*.log
+
+# OS / editor artifacts
+.DS_Store
+.vscode/
+.idea/

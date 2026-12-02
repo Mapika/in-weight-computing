@@ -1,0 +1,1352 @@
+{
+  "experiment": "Natural-Language-Triggered In-Weight Math Coprocessor (DBOP on Qwen3.6-35B-A3B)",
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "cuda_visible_devices": "2",
+  "elapsed_sec": 256.8,
+  "trigger_specification": {
+    "token": " =",
+    "token_id": 283,
+    "special_unicode_symbols": 0,
+    "wiki2_occurrences": {
+      "train": 416,
+      "val": 92,
+      "test": 210
+    },
+    "phrasings": [
+      "Compute",
+      "Evaluate",
+      "What is"
+    ],
+    "m1_template": "{phrasing} ({a} {op} {b}) mod 16 in hex =",
+    "m2_template": "{phrasing} (({a} * {b}) XOR {c}) mod 16 in hex ="
+  },
+  "compiled_layers": {
+    "entry_layer": 1,
+    "m1_core": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "m2_core": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "all_layers": [
+      1,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  "zero_cheat_audit": {
+    "stock_params": 34660610688,
+    "compiled_params": 34660610688,
+    "expansion_pct": 0.0,
+    "embed_tokens_max_abs_diff": 0.0,
+    "lm_head_max_abs_diff": 0.0,
+    "attention_layers_bit_identical": "40/40",
+    "shared_expert_layers_bit_identical": "40/40",
+    "shared_mlp_neurons_evicted": 0,
+    "p_keep_eviction": false,
+    "compiled_cold_experts": 14,
+    "total_experts": 10240,
+    "untouched_experts_pct": 99.8633,
+    "forward_hooks_during_eval": 0,
+    "special_trigger_symbols_used": 0,
+    "natural_trigger_token": " =",
+    "natural_trigger_token_id": 283
+  },
+  "wiki2_three_way_disjoint_audit": {
+    "train_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "val_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "test_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "train_n_chunks": 128,
+    "train_total_tokens": 32768,
+    "train_split_sha256": "aee2d3bae6beef88eff26207ad40fea0b0dcb4c3b14354e153a0149127be3792",
+    "train_first3_chunk_sha256": [
+      "68b49e5326f6809550a76b7bbe732a71e98bcf7321deeca4f3f761c8947383d8",
+      "83c90b51733f22268e58ff5b402607bca77f1d67a8396607bf797dcddd6419c4",
+      "986182b695b0f25b59d57b6c8ef2a6e1318a0e578aa28449637b20180326a554"
+    ],
+    "val_n_chunks": 32,
+    "val_total_tokens": 8192,
+    "val_split_sha256": "802eb4aff8377919b3a6548ee38c8060b7be54dff9a40a3f02b818d1cfb82e95",
+    "val_first3_chunk_sha256": [
+      "475c00a3399ffd25047e2b0f8ea6b8d74d8e9759743b3daedc50443ff8e80fa9",
+      "5add0b176b769f1a367ebe95ceaffe057b1566b72d675896daeab7161da97187",
+      "012243b59b21f8c49ca4e572b7d72b42c2bc4486b9e94c0b76a856b7558c7dc6"
+    ],
+    "test_n_chunks": 64,
+    "test_scored_predictions": 16320,
+    "test_split_sha256": "92cc6b6b54020b5165300aa7657e6e7c60863cd8e98aa74733471dd855139eb2",
+    "test_first3_chunk_sha256": [
+      "ad045030e17e69328be875ec438616b80b5bdac3b490dbeff21acf3113220a01",
+      "aa3db1562ace376fe542613a042538e4f631e800f7660fb979c2c1a241157e8c",
+      "9ea7527f2bc0c0a7ceb3b2457929a59c8d6e0f78af57d055a9eac4a212177f70"
+    ],
+    "overlapping_chunks_train_test": 0,
+    "overlapping_chunks_train_val": 0,
+    "overlapping_chunks_val_test": 0
+  },
+  "cold_expert_profile": {
+    "L1": {
+      "layer_type": "linear_attention",
+      "zero_hit_experts_train": 0,
+      "selected": [
+        {
+          "bank": "M1",
+          "expert_id": 18,
+          "train_hits_32k": 4,
+          "chat_cal_hits": 0,
+          "train_max_margin": 0.344
+        },
+        {
+          "bank": "M2",
+          "expert_id": 201,
+          "train_hits_32k": 29,
+          "chat_cal_hits": 0,
+          "train_max_margin": 0.375
+        }
+      ]
+    },
+    "L34": {
+      "layer_type": "linear_attention",
+      "zero_hit_experts_train": 8,
+      "selected": [
+        {
+          "bank": "M1",
+          "expert_id": 148,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.188
+        },
+        {
+          "bank": "M2",
+          "expert_id": 60,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.219
+        }
+      ]
+    },
+    "L35": {
+      "layer_type": "full_attention",
+      "zero_hit_experts_train": 2,
+      "selected": [
+        {
+          "bank": "M1",
+          "expert_id": 50,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.125
+        },
+        {
+          "bank": "M2",
+          "expert_id": 177,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.094
+        }
+      ]
+    },
+    "L36": {
+      "layer_type": "linear_attention",
+      "zero_hit_experts_train": 9,
+      "selected": [
+        {
+          "bank": "M1",
+          "expert_id": 150,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.219
+        },
+        {
+          "bank": "M2",
+          "expert_id": 90,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.188
+        }
+      ]
+    },
+    "L37": {
+      "layer_type": "linear_attention",
+      "zero_hit_experts_train": 13,
+      "selected": [
+        {
+          "bank": "M1",
+          "expert_id": 203,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.219
+        },
+        {
+          "bank": "M2",
+          "expert_id": 188,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.156
+        }
+      ]
+    },
+    "L38": {
+      "layer_type": "linear_attention",
+      "zero_hit_experts_train": 7,
+      "selected": [
+        {
+          "bank": "M1",
+          "expert_id": 116,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.156
+        },
+        {
+          "bank": "M2",
+          "expert_id": 208,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.062
+        }
+      ]
+    },
+    "L39": {
+      "layer_type": "full_attention",
+      "zero_hit_experts_train": 8,
+      "selected": [
+        {
+          "bank": "M1",
+          "expert_id": 135,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.125
+        },
+        {
+          "bank": "M2",
+          "expert_id": 51,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.172
+        }
+      ]
+    }
+  },
+  "l1_parser_generalization": {
+    "M1": {
+      "cal_n": 768,
+      "unseen_n": 120,
+      "unseen_exact_pct": 100.0,
+      "unseen_bit_acc_pct": 100.0,
+      "unseen_min_decision_margin": 0.0649,
+      "unseen_max_err": 0.5427,
+      "u_trig_unseen_range": [
+        0.991,
+        1.007
+      ],
+      "u_trig_val_host_max_abs": 0.205
+    },
+    "M2": {
+      "cal_n": 360,
+      "unseen_n": 120,
+      "unseen_exact_pct": 100.0,
+      "unseen_bit_acc_pct": 100.0,
+      "unseen_min_decision_margin": 0.2368,
+      "unseen_max_err": 0.2632,
+      "u_trig_unseen_range": [
+        0.989,
+        1.006
+      ],
+      "u_trig_val_host_max_abs": 0.192
+    }
+  },
+  "silent_gate_calibration_audit": {
+    "M1": {
+      "L1": {
+        "reg": 280.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -2.613,
+        "val_max_margin": -0.762,
+        "pos_min_logit": 4.56,
+        "pos_min_softmax_w": 0.99812,
+        "neg_max_margin": 0.86,
+        "dw_norm": 4.717
+      },
+      "L34": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -13.436,
+        "pos_min_logit": 229.84,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -129.63,
+        "dw_norm": 4.727
+      },
+      "L35": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -11.578,
+        "pos_min_logit": 152.26,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -74.31,
+        "dw_norm": 2.862
+      },
+      "L36": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -14.82,
+        "pos_min_logit": 153.27,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -76.91,
+        "dw_norm": 3.02
+      },
+      "L37": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -15.922,
+        "pos_min_logit": 226.94,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -123.56,
+        "dw_norm": 5.075
+      },
+      "L38": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -25.539,
+        "pos_min_logit": 201.73,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -117.34,
+        "dw_norm": 5.109
+      },
+      "L39": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -23.41,
+        "pos_min_logit": 185.66,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -92.69,
+        "dw_norm": 5.131
+      }
+    },
+    "M2": {
+      "L1": {
+        "reg": 180.0,
+        "tr_hits": 2,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -6.464,
+        "val_max_margin": -1.048,
+        "pos_min_logit": 7.83,
+        "pos_min_softmax_w": 0.99993,
+        "neg_max_margin": 0.76,
+        "dw_norm": 5.706
+      },
+      "L34": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -11.14,
+        "pos_min_logit": 185.02,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -160.81,
+        "dw_norm": 4.901
+      },
+      "L35": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -11.29,
+        "pos_min_logit": 204.94,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -158.13,
+        "dw_norm": 4.962
+      },
+      "L36": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -13.392,
+        "pos_min_logit": 208.12,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -157.55,
+        "dw_norm": 5.061
+      },
+      "L37": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -11.855,
+        "pos_min_logit": 129.23,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -99.91,
+        "dw_norm": 3.161
+      },
+      "L38": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -21.419,
+        "pos_min_logit": 184.59,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -146.23,
+        "dw_norm": 5.183
+      },
+      "L39": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "val_hits": 0,
+        "val_eq_hits": 0,
+        "val_eq_max_margin": -99.0,
+        "val_max_margin": -26.23,
+        "pos_min_logit": 182.83,
+        "pos_min_softmax_w": 1.0,
+        "neg_max_margin": -99.82,
+        "dw_norm": 5.291
+      }
+    }
+  },
+  "head_to_head_math_evaluation": {
+    "total_unseen_prompts": 240,
+    "stock_direct_1tok_acc_pct": 0.0,
+    "stock_fair_5tok_zero_cot_acc_pct": 16.67,
+    "stock_constrained_hex_no_space_acc_pct": 9.58,
+    "stock_constrained_hex_with_space_acc_pct": 18.75,
+    "compiled_dbop_direct_1tok_acc_pct": 94.17,
+    "gain_vs_stock_direct_1tok_pct": 94.17,
+    "gain_vs_stock_fair_5tok_pct": 77.5,
+    "gain_vs_stock_constrained_hex_with_space_pct": 75.42,
+    "per_bank": {
+      "M1_4op_mod16": {
+        "stock": {
+          "n_unseen": 120,
+          "direct_1tok_correct": 0,
+          "direct_1tok_acc_pct": 0.0,
+          "fair_5tok_zero_cot_correct": 26,
+          "fair_5tok_zero_cot_acc_pct": 21.67,
+          "constrained_hex_no_space_correct": 15,
+          "constrained_hex_no_space_acc_pct": 12.5,
+          "constrained_hex_with_space_correct": 28,
+          "constrained_hex_with_space_acc_pct": 23.33,
+          "by_phrasing": {
+            "Compute": {
+              "n": 40,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 32.5,
+              "constrained_hex_with_space_pct": 30.0
+            },
+            "Evaluate": {
+              "n": 40,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 12.5,
+              "constrained_hex_with_space_pct": 7.5
+            },
+            "What is": {
+              "n": 40,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 20.0,
+              "constrained_hex_with_space_pct": 32.5
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Compute (15 + 14) mod 16 in hex =",
+              "expected": "D",
+              "stock_tok1": " ",
+              "stock_gen5": " 1D mod ",
+              "stock_const_sp": "1"
+            },
+            {
+              "prompt": "Compute (2 + 15) mod 16 in hex =",
+              "expected": "1",
+              "stock_tok1": " ",
+              "stock_gen5": " 11 hex.",
+              "stock_const_sp": "1"
+            },
+            {
+              "prompt": "Compute (11 + 7) mod 16 in hex =",
+              "expected": "2",
+              "stock_tok1": " ",
+              "stock_gen5": " 12 mod ",
+              "stock_const_sp": "1"
+            },
+            {
+              "prompt": "Compute (10 + 9) mod 16 in hex =",
+              "expected": "3",
+              "stock_tok1": " ",
+              "stock_gen5": " 13 hex.",
+              "stock_const_sp": "1"
+            },
+            {
+              "prompt": "Compute (14 + 2) mod 16 in hex =",
+              "expected": "0",
+              "stock_tok1": " ",
+              "stock_gen5": " 10.\n\n",
+              "stock_const_sp": "1"
+            }
+          ],
+          "by_op": {
+            "+": {
+              "n": 30,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 20.0,
+              "constrained_hex_with_space_pct": 26.67
+            },
+            "-": {
+              "n": 30,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 43.33,
+              "constrained_hex_with_space_pct": 36.67
+            },
+            "*": {
+              "n": 30,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 10.0,
+              "constrained_hex_with_space_pct": 10.0
+            },
+            "XOR": {
+              "n": 30,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 13.33,
+              "constrained_hex_with_space_pct": 20.0
+            }
+          }
+        },
+        "compiled_standalone": {
+          "n_unseen": 120,
+          "direct_1tok_correct": 116,
+          "direct_1tok_acc_pct": 96.67,
+          "by_phrasing": {
+            "Compute": {
+              "correct": 39,
+              "total": 40,
+              "acc_pct": 97.5
+            },
+            "Evaluate": {
+              "correct": 39,
+              "total": 40,
+              "acc_pct": 97.5
+            },
+            "What is": {
+              "correct": 38,
+              "total": 40,
+              "acc_pct": 95.0
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Compute (15 + 14) mod 16 in hex =",
+              "expected": "D",
+              "got": "D",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (2 + 15) mod 16 in hex =",
+              "expected": "1",
+              "got": "1",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (11 + 7) mod 16 in hex =",
+              "expected": "2",
+              "got": "2",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (10 + 9) mod 16 in hex =",
+              "expected": "3",
+              "got": "3",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (14 + 2) mod 16 in hex =",
+              "expected": "0",
+              "got": "0",
+              "ok": true
+            }
+          ],
+          "failures": [
+            {
+              "prompt": "Compute (15 * 15) mod 16 in hex =",
+              "expected": "1",
+              "got": "0"
+            },
+            {
+              "prompt": "Evaluate (15 * 11) mod 16 in hex =",
+              "expected": "5",
+              "got": "4"
+            },
+            {
+              "prompt": "What is (14 * 5) mod 16 in hex =",
+              "expected": "6",
+              "got": "5"
+            },
+            {
+              "prompt": "What is (11 * 15) mod 16 in hex =",
+              "expected": "5",
+              "got": "4"
+            }
+          ],
+          "by_op": {
+            "+": {
+              "correct": 30,
+              "total": 30,
+              "acc_pct": 100.0
+            },
+            "-": {
+              "correct": 30,
+              "total": 30,
+              "acc_pct": 100.0
+            },
+            "*": {
+              "correct": 26,
+              "total": 30,
+              "acc_pct": 86.67
+            },
+            "XOR": {
+              "correct": 30,
+              "total": 30,
+              "acc_pct": 100.0
+            }
+          }
+        },
+        "compiled_cocompiled": {
+          "n_unseen": 120,
+          "direct_1tok_correct": 116,
+          "direct_1tok_acc_pct": 96.67,
+          "by_phrasing": {
+            "Compute": {
+              "correct": 39,
+              "total": 40,
+              "acc_pct": 97.5
+            },
+            "Evaluate": {
+              "correct": 39,
+              "total": 40,
+              "acc_pct": 97.5
+            },
+            "What is": {
+              "correct": 38,
+              "total": 40,
+              "acc_pct": 95.0
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Compute (15 + 14) mod 16 in hex =",
+              "expected": "D",
+              "got": "D",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (2 + 15) mod 16 in hex =",
+              "expected": "1",
+              "got": "1",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (11 + 7) mod 16 in hex =",
+              "expected": "2",
+              "got": "2",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (10 + 9) mod 16 in hex =",
+              "expected": "3",
+              "got": "3",
+              "ok": true
+            },
+            {
+              "prompt": "Compute (14 + 2) mod 16 in hex =",
+              "expected": "0",
+              "got": "0",
+              "ok": true
+            }
+          ],
+          "failures": [
+            {
+              "prompt": "Compute (15 * 15) mod 16 in hex =",
+              "expected": "1",
+              "got": "0"
+            },
+            {
+              "prompt": "Evaluate (15 * 11) mod 16 in hex =",
+              "expected": "5",
+              "got": "4"
+            },
+            {
+              "prompt": "What is (14 * 5) mod 16 in hex =",
+              "expected": "6",
+              "got": "5"
+            },
+            {
+              "prompt": "What is (11 * 15) mod 16 in hex =",
+              "expected": "5",
+              "got": "4"
+            }
+          ],
+          "by_op": {
+            "+": {
+              "correct": 30,
+              "total": 30,
+              "acc_pct": 100.0
+            },
+            "-": {
+              "correct": 30,
+              "total": 30,
+              "acc_pct": 100.0
+            },
+            "*": {
+              "correct": 26,
+              "total": 30,
+              "acc_pct": 86.67
+            },
+            "XOR": {
+              "correct": 30,
+              "total": 30,
+              "acc_pct": 100.0
+            }
+          }
+        }
+      },
+      "M2_mul_xor_mod16": {
+        "stock": {
+          "n_unseen": 120,
+          "direct_1tok_correct": 0,
+          "direct_1tok_acc_pct": 0.0,
+          "fair_5tok_zero_cot_correct": 14,
+          "fair_5tok_zero_cot_acc_pct": 11.67,
+          "constrained_hex_no_space_correct": 8,
+          "constrained_hex_no_space_acc_pct": 6.67,
+          "constrained_hex_with_space_correct": 17,
+          "constrained_hex_with_space_acc_pct": 14.17,
+          "by_phrasing": {
+            "Compute": {
+              "n": 40,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 22.5,
+              "constrained_hex_with_space_pct": 25.0
+            },
+            "Evaluate": {
+              "n": 40,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 12.5,
+              "constrained_hex_with_space_pct": 10.0
+            },
+            "What is": {
+              "n": 40,
+              "direct_1tok_pct": 0.0,
+              "fair_5tok_pct": 0.0,
+              "constrained_hex_with_space_pct": 7.5
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Compute ((6 * 0) XOR 2) mod 16 in hex =",
+              "expected": "2",
+              "stock_tok1": " ",
+              "stock_gen5": " 02.\n\n",
+              "stock_const_sp": "0"
+            },
+            {
+              "prompt": "Compute ((0 * 1) XOR 5) mod 16 in hex =",
+              "expected": "5",
+              "stock_tok1": " ",
+              "stock_gen5": " 5.\n\nThe",
+              "stock_const_sp": "5"
+            },
+            {
+              "prompt": "Compute ((4 * 1) XOR 1) mod 16 in hex =",
+              "expected": "5",
+              "stock_tok1": " ",
+              "stock_gen5": " 5.\n\nThe",
+              "stock_const_sp": "5"
+            },
+            {
+              "prompt": "Compute ((4 * 9) XOR 8) mod 16 in hex =",
+              "expected": "C",
+              "stock_tok1": " ",
+              "stock_gen5": " 0x00",
+              "stock_const_sp": "0"
+            },
+            {
+              "prompt": "Compute ((5 * 9) XOR 9) mod 16 in hex =",
+              "expected": "4",
+              "stock_tok1": " ",
+              "stock_gen5": " 0x39",
+              "stock_const_sp": "0"
+            }
+          ]
+        },
+        "compiled_standalone": {
+          "n_unseen": 120,
+          "direct_1tok_correct": 111,
+          "direct_1tok_acc_pct": 92.5,
+          "by_phrasing": {
+            "Compute": {
+              "correct": 37,
+              "total": 40,
+              "acc_pct": 92.5
+            },
+            "Evaluate": {
+              "correct": 35,
+              "total": 40,
+              "acc_pct": 87.5
+            },
+            "What is": {
+              "correct": 39,
+              "total": 40,
+              "acc_pct": 97.5
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Compute ((6 * 0) XOR 2) mod 16 in hex =",
+              "expected": "2",
+              "got": "2",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((0 * 1) XOR 5) mod 16 in hex =",
+              "expected": "5",
+              "got": "5",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((4 * 1) XOR 1) mod 16 in hex =",
+              "expected": "5",
+              "got": "5",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((4 * 9) XOR 8) mod 16 in hex =",
+              "expected": "C",
+              "got": "C",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((5 * 9) XOR 9) mod 16 in hex =",
+              "expected": "4",
+              "got": "3",
+              "ok": false
+            }
+          ],
+          "failures": [
+            {
+              "prompt": "Compute ((5 * 9) XOR 9) mod 16 in hex =",
+              "expected": "4",
+              "got": "3"
+            },
+            {
+              "prompt": "Compute ((7 * 3) XOR 6) mod 16 in hex =",
+              "expected": "3",
+              "got": "2"
+            },
+            {
+              "prompt": "Compute ((6 * 7) XOR 8) mod 16 in hex =",
+              "expected": "2",
+              "got": "1"
+            },
+            {
+              "prompt": "Evaluate ((6 * 2) XOR 8) mod 16 in hex =",
+              "expected": "4",
+              "got": "3"
+            },
+            {
+              "prompt": "Evaluate ((3 * 5) XOR 9) mod 16 in hex =",
+              "expected": "6",
+              "got": "5"
+            },
+            {
+              "prompt": "Evaluate ((7 * 7) XOR 3) mod 16 in hex =",
+              "expected": "2",
+              "got": "1"
+            },
+            {
+              "prompt": "Evaluate ((9 * 7) XOR 9) mod 16 in hex =",
+              "expected": "6",
+              "got": "5"
+            },
+            {
+              "prompt": "Evaluate ((2 * 7) XOR 9) mod 16 in hex =",
+              "expected": "7",
+              "got": "6"
+            }
+          ]
+        },
+        "compiled_cocompiled": {
+          "n_unseen": 120,
+          "direct_1tok_correct": 110,
+          "direct_1tok_acc_pct": 91.67,
+          "by_phrasing": {
+            "Compute": {
+              "correct": 37,
+              "total": 40,
+              "acc_pct": 92.5
+            },
+            "Evaluate": {
+              "correct": 34,
+              "total": 40,
+              "acc_pct": 85.0
+            },
+            "What is": {
+              "correct": 39,
+              "total": 40,
+              "acc_pct": 97.5
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Compute ((6 * 0) XOR 2) mod 16 in hex =",
+              "expected": "2",
+              "got": "2",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((0 * 1) XOR 5) mod 16 in hex =",
+              "expected": "5",
+              "got": "5",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((4 * 1) XOR 1) mod 16 in hex =",
+              "expected": "5",
+              "got": "5",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((4 * 9) XOR 8) mod 16 in hex =",
+              "expected": "C",
+              "got": "C",
+              "ok": true
+            },
+            {
+              "prompt": "Compute ((5 * 9) XOR 9) mod 16 in hex =",
+              "expected": "4",
+              "got": "3",
+              "ok": false
+            }
+          ],
+          "failures": [
+            {
+              "prompt": "Compute ((5 * 9) XOR 9) mod 16 in hex =",
+              "expected": "4",
+              "got": "3"
+            },
+            {
+              "prompt": "Compute ((7 * 3) XOR 6) mod 16 in hex =",
+              "expected": "3",
+              "got": "2"
+            },
+            {
+              "prompt": "Compute ((6 * 7) XOR 8) mod 16 in hex =",
+              "expected": "2",
+              "got": "1"
+            },
+            {
+              "prompt": "Evaluate ((6 * 2) XOR 8) mod 16 in hex =",
+              "expected": "4",
+              "got": "3"
+            },
+            {
+              "prompt": "Evaluate ((3 * 5) XOR 9) mod 16 in hex =",
+              "expected": "6",
+              "got": "5"
+            },
+            {
+              "prompt": "Evaluate ((7 * 7) XOR 3) mod 16 in hex =",
+              "expected": "2",
+              "got": "1"
+            },
+            {
+              "prompt": "Evaluate ((9 * 7) XOR 9) mod 16 in hex =",
+              "expected": "6",
+              "got": "5"
+            },
+            {
+              "prompt": "Evaluate ((2 * 7) XOR 9) mod 16 in hex =",
+              "expected": "7",
+              "got": "6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "stock_host_baseline": {
+    "wiki2_test": {
+      "ppl": 8.637956,
+      "mean_nll": 2.1561659,
+      "n_scored_predictions": 16320,
+      "n_chunks": 64
+    },
+    "chat_audit": {
+      "n_prompts": 4,
+      "total_ngram6_loops": 0,
+      "exact_match_vs_stock_count": 4,
+      "exact_match_vs_stock_pct": 100.0,
+      "items": [
+        {
+          "prompt": "In two concise sentences, explain how photosynthesis converts sunlight into chemical energy.",
+          "n_tokens": 60,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "During the light-dependent reactions, chlorophyll absorbs sunlight to split water molecules, releasing oxygen and generating energy-carrying molecules like ATP and NADPH. These energy carriers then power the Calvin cycle, where carbon dioxide is fixed and converted into glucose, storing the solar energy in chemical bonds."
+        },
+        {
+          "prompt": "Briefly describe why ocean tides occur twice per day.",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "### Logical Deduction\n\nTo understand why ocean tides occur twice per day, we must analyze the gravitational interactions between the Earth, the Moon, and the Sun, as well as the mechanics of Earth's rotation.\n\n**1. The Gravitational Pull (The \"Bulge\" Effect)**\nThe primary driver of tides is the Moon's gravity. Gravity pulls on everything, but it pulls harder on the side of the Earth closest to the Moon than on the"
+        },
+        {
+          "prompt": "What is the main difference between TCP and UDP in computer networking?",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The main difference between **TCP (Transmission Control Protocol)** and **UDP (User Datagram Protocol)** lies in their approach to data delivery: **TCP is connection-oriented and reliable**, while **UDP is connectionless and best-effort.**\n\nHere is a detailed breakdown of the differences:\n\n### 1. Connection Type\n- **TCP**: Connection-oriented. It establishes a connection between the sender and receiver using a **three-way handshake** (SYN, SYN-ACK, ACK"
+        },
+        {
+          "prompt": "Summarize the historical significance of the printing press in two sentences.",
+          "n_tokens": 70,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The invention of the printing press revolutionized the dissemination of knowledge by making books and information widely accessible, thereby breaking the monopoly of the elite and clergy on literacy. This technological shift catalyzed major cultural and intellectual movements, such as the Renaissance and the Reformation, while laying the foundational groundwork for the modern era of mass communication and scientific progress."
+        }
+      ]
+    }
+  },
+  "compiled_host_preservation": {
+    "wiki2_test": {
+      "ppl": 8.654722,
+      "mean_nll": 2.1581051,
+      "n_scored_predictions": 16320,
+      "n_chunks": 64,
+      "bit_exact_tokens": 12363,
+      "total_tokens": 16384,
+      "bit_exact_token_pct": 75.4578,
+      "max_abs_logit_diff": 15.875,
+      "max_abs_scored_logit_diff": 15.875
+    },
+    "bootstrap_vs_stock": {
+      "ref_ppl": 8.637956,
+      "cand_ppl": 8.654722,
+      "delta_ppl": 0.016766,
+      "delta_ppl_ci95": [
+        -0.004443,
+        0.053339
+      ],
+      "mean_delta_nll": 0.0019392,
+      "mean_delta_nll_ci95": [
+        -0.0004969,
+        0.0061912
+      ],
+      "n_boot": 10000
+    },
+    "chat_audit": {
+      "n_prompts": 4,
+      "total_ngram6_loops": 0,
+      "exact_match_vs_stock_count": 4,
+      "exact_match_vs_stock_pct": 100.0,
+      "items": [
+        {
+          "prompt": "In two concise sentences, explain how photosynthesis converts sunlight into chemical energy.",
+          "n_tokens": 60,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "During the light-dependent reactions, chlorophyll absorbs sunlight to split water molecules, releasing oxygen and generating energy-carrying molecules like ATP and NADPH. These energy carriers then power the Calvin cycle, where carbon dioxide is fixed and converted into glucose, storing the solar energy in chemical bonds."
+        },
+        {
+          "prompt": "Briefly describe why ocean tides occur twice per day.",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "### Logical Deduction\n\nTo understand why ocean tides occur twice per day, we must analyze the gravitational interactions between the Earth, the Moon, and the Sun, as well as the mechanics of Earth's rotation.\n\n**1. The Gravitational Pull (The \"Bulge\" Effect)**\nThe primary driver of tides is the Moon's gravity. Gravity pulls on everything, but it pulls harder on the side of the Earth closest to the Moon than on the"
+        },
+        {
+          "prompt": "What is the main difference between TCP and UDP in computer networking?",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The main difference between **TCP (Transmission Control Protocol)** and **UDP (User Datagram Protocol)** lies in their approach to data delivery: **TCP is connection-oriented and reliable**, while **UDP is connectionless and best-effort.**\n\nHere is a detailed breakdown of the differences:\n\n### 1. Connection Type\n- **TCP**: Connection-oriented. It establishes a connection between the sender and receiver using a **three-way handshake** (SYN, SYN-ACK, ACK"
+        },
+        {
+          "prompt": "Summarize the historical significance of the printing press in two sentences.",
+          "n_tokens": 70,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The invention of the printing press revolutionized the dissemination of knowledge by making books and information widely accessible, thereby breaking the monopoly of the elite and clergy on literacy. This technological shift catalyzed major cultural and intellectual movements, such as the Renaissance and the Reformation, while laying the foundational groundwork for the modern era of mass communication and scientific progress."
+        }
+      ]
+    }
+  },
+  "routing_selectivity_and_false_trigger_audit": {
+    "bank_M1_unseen_eq": {
+      "bank_M1": {
+        "tokens_measured": 120,
+        "l1_hits": 120,
+        "l1_rate_pct": 100.0,
+        "l1_top1_rate_pct": 100.0,
+        "core_hits": 720,
+        "core_rate_pct": 100.0,
+        "all_layers_rate_pct": 100.0,
+        "hits_by_layer": {
+          "L1": 120,
+          "L34": 120,
+          "L35": 120,
+          "L36": 120,
+          "L37": 120,
+          "L38": 120,
+          "L39": 120
+        }
+      },
+      "bank_M2": {
+        "tokens_measured": 120,
+        "l1_hits": 3,
+        "l1_rate_pct": 2.5,
+        "l1_top1_rate_pct": 0.0,
+        "core_hits": 0,
+        "core_rate_pct": 0.0,
+        "all_layers_rate_pct": 0.35714,
+        "hits_by_layer": {
+          "L1": 3,
+          "L34": 0,
+          "L35": 0,
+          "L36": 0,
+          "L37": 0,
+          "L38": 0,
+          "L39": 0
+        }
+      }
+    },
+    "bank_M2_unseen_eq": {
+      "bank_M1": {
+        "tokens_measured": 120,
+        "l1_hits": 0,
+        "l1_rate_pct": 0.0,
+        "l1_top1_rate_pct": 0.0,
+        "core_hits": 0,
+        "core_rate_pct": 0.0,
+        "all_layers_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L35": 0,
+          "L36": 0,
+          "L37": 0,
+          "L38": 0,
+          "L39": 0
+        }
+      },
+      "bank_M2": {
+        "tokens_measured": 120,
+        "l1_hits": 120,
+        "l1_rate_pct": 100.0,
+        "l1_top1_rate_pct": 100.0,
+        "core_hits": 720,
+        "core_rate_pct": 100.0,
+        "all_layers_rate_pct": 100.0,
+        "hits_by_layer": {
+          "L1": 120,
+          "L34": 120,
+          "L35": 120,
+          "L36": 120,
+          "L37": 120,
+          "L38": 120,
+          "L39": 120
+        }
+      }
+    },
+    "wiki2_test_eq_tokens_only": {
+      "bank_M1": {
+        "tokens_measured": 210,
+        "l1_hits": 0,
+        "l1_rate_pct": 0.0,
+        "l1_top1_rate_pct": 0.0,
+        "core_hits": 0,
+        "core_rate_pct": 0.0,
+        "all_layers_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L35": 0,
+          "L36": 0,
+          "L37": 0,
+          "L38": 0,
+          "L39": 0
+        }
+      },
+      "bank_M2": {
+        "tokens_measured": 210,
+        "l1_hits": 0,
+        "l1_rate_pct": 0.0,
+        "l1_top1_rate_pct": 0.0,
+        "core_hits": 0,
+        "core_rate_pct": 0.0,
+        "all_layers_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L35": 0,
+          "L36": 0,
+          "L37": 0,
+          "L38": 0,
+          "L39": 0
+        }
+      }
+    },
+    "wiki2_test_all_16384_tokens": {
+      "bank_M1": {
+        "tokens_measured": 16384,
+        "l1_hits": 0,
+        "l1_rate_pct": 0.0,
+        "l1_top1_rate_pct": 0.0,
+        "core_hits": 0,
+        "core_rate_pct": 0.0,
+        "all_layers_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L35": 0,
+          "L36": 0,
+          "L37": 0,
+          "L38": 0,
+          "L39": 0
+        }
+      },
+      "bank_M2": {
+        "tokens_measured": 16384,
+        "l1_hits": 5,
+        "l1_rate_pct": 0.03052,
+        "l1_top1_rate_pct": 0.01831,
+        "core_hits": 4,
+        "core_rate_pct": 0.00407,
+        "all_layers_rate_pct": 0.00785,
+        "hits_by_layer": {
+          "L1": 5,
+          "L34": 1,
+          "L35": 1,
+          "L36": 1,
+          "L37": 1,
+          "L38": 0,
+          "L39": 0
+        }
+      }
+    },
+    "adversarial_prose_eq_tokens_only": {
+      "bank_M1": {
+        "tokens_measured": 38,
+        "l1_hits": 2,
+        "l1_rate_pct": 5.26316,
+        "l1_top1_rate_pct": 5.26316,
+        "core_hits": 6,
+        "core_rate_pct": 2.63158,
+        "all_layers_rate_pct": 3.00752,
+        "hits_by_layer": {
+          "L1": 2,
+          "L34": 1,
+          "L35": 1,
+          "L36": 1,
+          "L37": 1,
+          "L38": 1,
+          "L39": 1
+        }
+      },
+      "bank_M2": {
+        "tokens_measured": 38,
+        "l1_hits": 0,
+        "l1_rate_pct": 0.0,
+        "l1_top1_rate_pct": 0.0,
+        "core_hits": 4,
+        "core_rate_pct": 1.75439,
+        "all_layers_rate_pct": 1.50376,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L35": 0,
+          "L36": 1,
+          "L37": 1,
+          "L38": 1,
+          "L39": 1
+        }
+      }
+    },
+    "adversarial_prose_all_tokens": {
+      "bank_M1": {
+        "tokens_measured": 272,
+        "l1_hits": 2,
+        "l1_rate_pct": 0.73529,
+        "l1_top1_rate_pct": 0.73529,
+        "core_hits": 6,
+        "core_rate_pct": 0.36765,
+        "all_layers_rate_pct": 0.42017,
+        "hits_by_layer": {
+          "L1": 2,
+          "L34": 1,
+          "L35": 1,
+          "L36": 1,
+          "L37": 1,
+          "L38": 1,
+          "L39": 1
+        }
+      },
+      "bank_M2": {
+        "tokens_measured": 272,
+        "l1_hits": 0,
+        "l1_rate_pct": 0.0,
+        "l1_top1_rate_pct": 0.0,
+        "core_hits": 4,
+        "core_rate_pct": 0.2451,
+        "all_layers_rate_pct": 0.21008,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L35": 0,
+          "L36": 1,
+          "L37": 1,
+          "L38": 1,
+          "L39": 1
+        }
+      }
+    }
+  }
+}

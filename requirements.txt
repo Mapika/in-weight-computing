@@ -1,0 +1,12 @@
+# Core scientific & checkpoint tooling
+numpy>=1.24.0
+torch>=2.2.0
+safetensors>=0.4.2
+
+# Optional: HuggingFace checkpoint loading & evaluation harnesses
+transformers>=4.45.0
+datasets>=2.18.0
+accelerate>=0.30.0
+
+# Testing
+pytest>=8.0.0

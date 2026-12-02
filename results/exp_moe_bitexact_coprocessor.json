@@ -1,0 +1,1206 @@
+{
+  "experiment": "Sparse-MoE Bit-Exact Multi-Tenant Coprocessor (DBOP + Silent Router Gating)",
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "cuda_visible_devices": "6",
+  "elapsed_sec": 155.2,
+  "compiled_layers": {
+    "entry_layer": 1,
+    "core_layers": [
+      34,
+      36,
+      37,
+      39
+    ],
+    "all_layers": [
+      1,
+      34,
+      36,
+      37,
+      39
+    ]
+  },
+  "zero_cheat_audit": {
+    "stock_params": 34660610688,
+    "compiled_params": 34660610688,
+    "expansion_pct": 0.0,
+    "embed_tokens_max_abs_diff": 0.0,
+    "lm_head_max_abs_diff": 0.0,
+    "attention_layers_bit_identical": "40/40",
+    "shared_expert_layers_bit_identical": "40/40",
+    "shared_mlp_neurons_evicted": 0,
+    "compiled_cold_experts": 15,
+    "total_experts": 10240,
+    "untouched_experts_pct": 99.8535,
+    "forward_hooks_during_eval": 0
+  },
+  "wiki2_three_way_disjoint_audit": {
+    "train_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "val_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "test_parquet": "/mnt/data/misc/mark/hf/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "train_n_chunks": 128,
+    "train_total_tokens": 32768,
+    "train_split_sha256": "aee2d3bae6beef88eff26207ad40fea0b0dcb4c3b14354e153a0149127be3792",
+    "train_first3_chunk_sha256": [
+      "68b49e5326f6809550a76b7bbe732a71e98bcf7321deeca4f3f761c8947383d8",
+      "83c90b51733f22268e58ff5b402607bca77f1d67a8396607bf797dcddd6419c4",
+      "986182b695b0f25b59d57b6c8ef2a6e1318a0e578aa28449637b20180326a554"
+    ],
+    "val_n_chunks": 32,
+    "val_total_tokens": 8192,
+    "val_split_sha256": "802eb4aff8377919b3a6548ee38c8060b7be54dff9a40a3f02b818d1cfb82e95",
+    "val_first3_chunk_sha256": [
+      "475c00a3399ffd25047e2b0f8ea6b8d74d8e9759743b3daedc50443ff8e80fa9",
+      "5add0b176b769f1a367ebe95ceaffe057b1566b72d675896daeab7161da97187",
+      "012243b59b21f8c49ca4e572b7d72b42c2bc4486b9e94c0b76a856b7558c7dc6"
+    ],
+    "test_n_chunks": 64,
+    "test_scored_predictions": 16320,
+    "test_split_sha256": "92cc6b6b54020b5165300aa7657e6e7c60863cd8e98aa74733471dd855139eb2",
+    "test_first3_chunk_sha256": [
+      "ad045030e17e69328be875ec438616b80b5bdac3b490dbeff21acf3113220a01",
+      "aa3db1562ace376fe542613a042538e4f631e800f7660fb979c2c1a241157e8c",
+      "9ea7527f2bc0c0a7ceb3b2457929a59c8d6e0f78af57d055a9eac4a212177f70"
+    ],
+    "overlapping_chunks_train_test": 0,
+    "overlapping_chunks_train_val": 0,
+    "overlapping_chunks_val_test": 0
+  },
+  "cold_expert_profile": {
+    "L1": {
+      "zero_hit_experts_train": 0,
+      "selected_banks": [
+        {
+          "bank": "A",
+          "expert_id": 18,
+          "train_hits_32k": 4,
+          "chat_cal_hits": 0,
+          "train_max_margin": 0.344,
+          "train_mean_margin": -1.438
+        },
+        {
+          "bank": "B",
+          "expert_id": 201,
+          "train_hits_32k": 29,
+          "chat_cal_hits": 0,
+          "train_max_margin": 0.375,
+          "train_mean_margin": -1.618
+        },
+        {
+          "bank": "C",
+          "expert_id": 122,
+          "train_hits_32k": 46,
+          "chat_cal_hits": 0,
+          "train_max_margin": 1.266,
+          "train_mean_margin": -1.509
+        }
+      ]
+    },
+    "L34": {
+      "zero_hit_experts_train": 8,
+      "selected_banks": [
+        {
+          "bank": "A",
+          "expert_id": 148,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.188,
+          "train_mean_margin": -2.702
+        },
+        {
+          "bank": "B",
+          "expert_id": 60,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.219,
+          "train_mean_margin": -1.844
+        },
+        {
+          "bank": "C",
+          "expert_id": 145,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.094,
+          "train_mean_margin": -2.255
+        }
+      ]
+    },
+    "L36": {
+      "zero_hit_experts_train": 9,
+      "selected_banks": [
+        {
+          "bank": "A",
+          "expert_id": 150,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.219,
+          "train_mean_margin": -1.847
+        },
+        {
+          "bank": "B",
+          "expert_id": 90,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.188,
+          "train_mean_margin": -1.811
+        },
+        {
+          "bank": "C",
+          "expert_id": 175,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.125,
+          "train_mean_margin": -2.038
+        }
+      ]
+    },
+    "L37": {
+      "zero_hit_experts_train": 13,
+      "selected_banks": [
+        {
+          "bank": "A",
+          "expert_id": 203,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.219,
+          "train_mean_margin": -1.941
+        },
+        {
+          "bank": "B",
+          "expert_id": 188,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.156,
+          "train_mean_margin": -1.833
+        },
+        {
+          "bank": "C",
+          "expert_id": 249,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.125,
+          "train_mean_margin": -1.922
+        }
+      ]
+    },
+    "L39": {
+      "zero_hit_experts_train": 8,
+      "selected_banks": [
+        {
+          "bank": "A",
+          "expert_id": 135,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.125,
+          "train_mean_margin": -1.858
+        },
+        {
+          "bank": "B",
+          "expert_id": 51,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.172,
+          "train_mean_margin": -1.635
+        },
+        {
+          "bank": "C",
+          "expert_id": 150,
+          "train_hits_32k": 0,
+          "chat_cal_hits": 0,
+          "train_max_margin": -0.125,
+          "train_mean_margin": -1.743
+        }
+      ]
+    }
+  },
+  "silent_gate_calibration_audit": {
+    "A": {
+      "L1": {
+        "reg": 30.0,
+        "tr_hits": 0,
+        "tr_max_margin": -2.592,
+        "val_hits": 2,
+        "val_max_margin": 1.142,
+        "pos_min_logit": 31.5,
+        "neg_max_logit": -11.14,
+        "dw_norm": 1.813
+      },
+      "L34": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "tr_max_margin": -10.577,
+        "val_hits": 0,
+        "val_max_margin": -10.354,
+        "pos_min_logit": 206.87,
+        "neg_max_logit": -59.16,
+        "dw_norm": 3.929
+      },
+      "L36": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "tr_max_margin": -11.405,
+        "val_hits": 0,
+        "val_max_margin": -12.153,
+        "pos_min_logit": 214.75,
+        "neg_max_logit": -63.65,
+        "dw_norm": 4.344
+      },
+      "L37": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "tr_max_margin": -14.663,
+        "val_hits": 0,
+        "val_max_margin": -15.252,
+        "pos_min_logit": 262.49,
+        "neg_max_logit": -75.3,
+        "dw_norm": 5.833
+      },
+      "L39": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "tr_max_margin": -19.209,
+        "val_hits": 0,
+        "val_max_margin": -26.479,
+        "pos_min_logit": 190.94,
+        "neg_max_logit": -69.65,
+        "dw_norm": 5.917
+      }
+    },
+    "B": {
+      "L1": {
+        "reg": 30.0,
+        "tr_hits": 0,
+        "tr_max_margin": -2.483,
+        "val_hits": 0,
+        "val_max_margin": -2.081,
+        "pos_min_logit": 31.23,
+        "neg_max_logit": -11.37,
+        "dw_norm": 1.714
+      },
+      "L34": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "tr_max_margin": -6.326,
+        "val_hits": 0,
+        "val_max_margin": -15.238,
+        "pos_min_logit": 166.75,
+        "neg_max_logit": -68.33,
+        "dw_norm": 4.024
+      },
+      "L36": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "tr_max_margin": -7.498,
+        "val_hits": 0,
+        "val_max_margin": -14.134,
+        "pos_min_logit": 175.81,
+        "neg_max_logit": -67.88,
+        "dw_norm": 4.144
+      },
+      "L37": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "tr_max_margin": -5.487,
+        "val_hits": 0,
+        "val_max_margin": -12.597,
+        "pos_min_logit": 171.43,
+        "neg_max_logit": -63.73,
+        "dw_norm": 4.284
+      },
+      "L39": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "tr_max_margin": -20.725,
+        "val_hits": 0,
+        "val_max_margin": -18.491,
+        "pos_min_logit": 204.28,
+        "neg_max_logit": -57.08,
+        "dw_norm": 6.139
+      }
+    },
+    "C": {
+      "L1": {
+        "reg": 30.0,
+        "tr_hits": 0,
+        "tr_max_margin": -3.387,
+        "val_hits": 0,
+        "val_max_margin": -2.735,
+        "pos_min_logit": 31.24,
+        "neg_max_logit": -11.07,
+        "dw_norm": 1.703
+      },
+      "L34": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "tr_max_margin": -9.664,
+        "val_hits": 0,
+        "val_max_margin": -15.315,
+        "pos_min_logit": 179.23,
+        "neg_max_logit": -71.34,
+        "dw_norm": 3.907
+      },
+      "L36": {
+        "reg": 8.0,
+        "tr_hits": 0,
+        "tr_max_margin": -8.824,
+        "val_hits": 0,
+        "val_max_margin": -11.793,
+        "pos_min_logit": 189.81,
+        "neg_max_logit": -75.92,
+        "dw_norm": 4.165
+      },
+      "L37": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "tr_max_margin": -9.284,
+        "val_hits": 0,
+        "val_max_margin": -11.535,
+        "pos_min_logit": 207.86,
+        "neg_max_logit": -84.75,
+        "dw_norm": 5.733
+      },
+      "L39": {
+        "reg": 2.0,
+        "tr_hits": 0,
+        "tr_max_margin": -22.332,
+        "val_hits": 0,
+        "val_max_margin": -25.993,
+        "pos_min_logit": 189.62,
+        "neg_max_logit": -70.06,
+        "dw_norm": 6.001
+      }
+    }
+  },
+  "l1_input_parser_generalization": {
+    "A": {
+      "cal_n": 18,
+      "unseen_n": 14,
+      "unseen_exact_pct": 100.0,
+      "unseen_max_err": 0.4018
+    },
+    "B": {
+      "cal_n": 24,
+      "unseen_n": 24,
+      "unseen_exact_pct": 100.0,
+      "unseen_max_err": 0.2625
+    },
+    "C": {
+      "cal_n": 24,
+      "unseen_n": 40,
+      "unseen_exact_pct": 100.0,
+      "unseen_max_err": 0.395
+    }
+  },
+  "program_a_linear_baseline_pct": 31.25,
+  "stock_baseline": {
+    "wiki2_test": {
+      "ppl": 8.637956,
+      "mean_nll": 2.1561659,
+      "n_scored_predictions": 16320,
+      "n_chunks": 64
+    },
+    "chat_audit": {
+      "n_prompts": 4,
+      "total_ngram6_loops": 0,
+      "exact_match_vs_stock_count": 4,
+      "exact_match_vs_stock_pct": 100.0,
+      "items": [
+        {
+          "prompt": "In two concise sentences, explain how photosynthesis converts sunlight into chemical energy.",
+          "n_tokens": 60,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "During the light-dependent reactions, chlorophyll absorbs sunlight to split water molecules, releasing oxygen and generating energy-carrying molecules like ATP and NADPH. These energy carriers then power the Calvin cycle, where carbon dioxide is fixed and converted into glucose, storing the solar energy in chemical bonds."
+        },
+        {
+          "prompt": "Briefly describe why ocean tides occur twice per day.",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "### Logical Deduction\n\nTo understand why ocean tides occur twice per day, we must analyze the gravitational interactions between the Earth, the Moon, and the Sun, as well as the mechanics of Earth's rotation.\n\n**1. The Gravitational Pull (The \"Bulge\" Effect)**\nThe primary driver of tides is the Moon's gravity. Gravity pulls on everything, but it pulls harder on the side of the Earth closest to the Moon than on the"
+        },
+        {
+          "prompt": "What is the main difference between TCP and UDP in computer networking?",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The main difference between **TCP (Transmission Control Protocol)** and **UDP (User Datagram Protocol)** lies in their approach to data delivery: **TCP is connection-oriented and reliable**, while **UDP is connectionless and best-effort.**\n\nHere is a detailed breakdown of the differences:\n\n### 1. Connection Type\n- **TCP**: Connection-oriented. It establishes a connection between the sender and receiver using a **three-way handshake** (SYN, SYN-ACK, ACK"
+        },
+        {
+          "prompt": "Summarize the historical significance of the printing press in two sentences.",
+          "n_tokens": 70,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The invention of the printing press revolutionized the dissemination of knowledge by making books and information widely accessible, thereby breaking the monopoly of the elite and clergy on literacy. This technological shift catalyzed major cultural and intellectual movements, such as the Renaissance and the Reformation, while laying the foundational groundwork for the modern era of mass communication and scientific progress."
+        }
+      ]
+    }
+  },
+  "pure_compute_core_audit": {
+    "layers": [
+      34,
+      36,
+      37,
+      39
+    ],
+    "cold_experts_count": 12,
+    "wiki2_test": {
+      "ppl": 8.637828,
+      "mean_nll": 2.1561512,
+      "n_scored_predictions": 16320,
+      "n_chunks": 64,
+      "bit_exact_tokens": 15857,
+      "total_tokens": 16384,
+      "bit_exact_token_pct": 96.7834,
+      "max_abs_logit_diff": 1.75,
+      "max_abs_scored_logit_diff": 1.75
+    },
+    "bootstrap_vs_stock": {
+      "ref_ppl": 8.637956,
+      "cand_ppl": 8.637828,
+      "delta_ppl": -0.000128,
+      "delta_ppl_ci95": [
+        -0.000883,
+        0.000464
+      ],
+      "mean_delta_nll": -1.47e-05,
+      "mean_delta_nll_ci95": [
+        -0.0001014,
+        5.45e-05
+      ],
+      "n_boot": 10000
+    },
+    "chat_audit": {
+      "n_prompts": 4,
+      "total_ngram6_loops": 0,
+      "exact_match_vs_stock_count": 4,
+      "exact_match_vs_stock_pct": 100.0,
+      "items": [
+        {
+          "prompt": "In two concise sentences, explain how photosynthesis converts sunlight into chemical energy.",
+          "n_tokens": 60,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "During the light-dependent reactions, chlorophyll absorbs sunlight to split water molecules, releasing oxygen and generating energy-carrying molecules like ATP and NADPH. These energy carriers then power the Calvin cycle, where carbon dioxide is fixed and converted into glucose, storing the solar energy in chemical bonds."
+        },
+        {
+          "prompt": "Briefly describe why ocean tides occur twice per day.",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "### Logical Deduction\n\nTo understand why ocean tides occur twice per day, we must analyze the gravitational interactions between the Earth, the Moon, and the Sun, as well as the mechanics of Earth's rotation.\n\n**1. The Gravitational Pull (The \"Bulge\" Effect)**\nThe primary driver of tides is the Moon's gravity. Gravity pulls on everything, but it pulls harder on the side of the Earth closest to the Moon than on the"
+        },
+        {
+          "prompt": "What is the main difference between TCP and UDP in computer networking?",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The main difference between **TCP (Transmission Control Protocol)** and **UDP (User Datagram Protocol)** lies in their approach to data delivery: **TCP is connection-oriented and reliable**, while **UDP is connectionless and best-effort.**\n\nHere is a detailed breakdown of the differences:\n\n### 1. Connection Type\n- **TCP**: Connection-oriented. It establishes a connection between the sender and receiver using a **three-way handshake** (SYN, SYN-ACK, ACK"
+        },
+        {
+          "prompt": "Summarize the historical significance of the printing press in two sentences.",
+          "n_tokens": 70,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The invention of the printing press revolutionized the dissemination of knowledge by making books and information widely accessible, thereby breaking the monopoly of the elite and clergy on literacy. This technological shift catalyzed major cultural and intellectual movements, such as the Renaissance and the Reformation, while laying the foundational groundwork for the modern era of mass communication and scientific progress."
+        }
+      ]
+    }
+  },
+  "end_to_end_cocompiled_audit": {
+    "layers": [
+      1,
+      34,
+      36,
+      37,
+      39
+    ],
+    "cold_experts_count": 15,
+    "wiki2_test": {
+      "ppl": 8.641264,
+      "mean_nll": 2.1565488,
+      "n_scored_predictions": 16320,
+      "n_chunks": 64,
+      "bit_exact_tokens": 12431,
+      "total_tokens": 16384,
+      "bit_exact_token_pct": 75.8728,
+      "max_abs_logit_diff": 10.308594,
+      "max_abs_scored_logit_diff": 10.308594
+    },
+    "bootstrap_vs_stock": {
+      "ref_ppl": 8.637956,
+      "cand_ppl": 8.641264,
+      "delta_ppl": 0.003308,
+      "delta_ppl_ci95": [
+        -0.00199,
+        0.0092
+      ],
+      "mean_delta_nll": 0.0003829,
+      "mean_delta_nll_ci95": [
+        -0.0002241,
+        0.0010743
+      ],
+      "n_boot": 10000
+    },
+    "chat_audit": {
+      "n_prompts": 4,
+      "total_ngram6_loops": 0,
+      "exact_match_vs_stock_count": 4,
+      "exact_match_vs_stock_pct": 100.0,
+      "items": [
+        {
+          "prompt": "In two concise sentences, explain how photosynthesis converts sunlight into chemical energy.",
+          "n_tokens": 60,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "During the light-dependent reactions, chlorophyll absorbs sunlight to split water molecules, releasing oxygen and generating energy-carrying molecules like ATP and NADPH. These energy carriers then power the Calvin cycle, where carbon dioxide is fixed and converted into glucose, storing the solar energy in chemical bonds."
+        },
+        {
+          "prompt": "Briefly describe why ocean tides occur twice per day.",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "### Logical Deduction\n\nTo understand why ocean tides occur twice per day, we must analyze the gravitational interactions between the Earth, the Moon, and the Sun, as well as the mechanics of Earth's rotation.\n\n**1. The Gravitational Pull (The \"Bulge\" Effect)**\nThe primary driver of tides is the Moon's gravity. Gravity pulls on everything, but it pulls harder on the side of the Earth closest to the Moon than on the"
+        },
+        {
+          "prompt": "What is the main difference between TCP and UDP in computer networking?",
+          "n_tokens": 96,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The main difference between **TCP (Transmission Control Protocol)** and **UDP (User Datagram Protocol)** lies in their approach to data delivery: **TCP is connection-oriented and reliable**, while **UDP is connectionless and best-effort.**\n\nHere is a detailed breakdown of the differences:\n\n### 1. Connection Type\n- **TCP**: Connection-oriented. It establishes a connection between the sender and receiver using a **three-way handshake** (SYN, SYN-ACK, ACK"
+        },
+        {
+          "prompt": "Summarize the historical significance of the printing press in two sentences.",
+          "n_tokens": 70,
+          "ngram6_loops": 0,
+          "exact_match_vs_stock": true,
+          "reply": "The invention of the printing press revolutionized the dissemination of knowledge by making books and information widely accessible, thereby breaking the monopoly of the elite and clergy on literacy. This technological shift catalyzed major cultural and intellectual movements, such as the Renaissance and the Reformation, while laying the foundational groundwork for the modern era of mass communication and scientific progress."
+        }
+      ]
+    }
+  },
+  "subspace_eviction_ablation": {
+    "description": "Dense-style 48D P_keep output eviction across L1..39 on identical MoE model",
+    "wiki2_test": {
+      "ppl": 9.211666,
+      "mean_nll": 2.2204707,
+      "n_scored_predictions": 16320,
+      "n_chunks": 64,
+      "bit_exact_tokens": 0,
+      "total_tokens": 16384,
+      "bit_exact_token_pct": 0.0,
+      "max_abs_logit_diff": 12.851562,
+      "max_abs_scored_logit_diff": 12.851562
+    },
+    "bootstrap_vs_stock": {
+      "ref_ppl": 8.637956,
+      "cand_ppl": 9.211666,
+      "delta_ppl": 0.57371,
+      "delta_ppl_ci95": [
+        0.465921,
+        0.693783
+      ],
+      "mean_delta_nll": 0.0643048,
+      "mean_delta_nll_ci95": [
+        0.0550236,
+        0.0735816
+      ],
+      "n_boot": 10000
+    }
+  },
+  "multi_tenant_programs": {
+    "standalone": {
+      "A": {
+        "total_correct": 32,
+        "total": 32,
+        "total_acc_pct": 100.0,
+        "cal_correct": 18,
+        "cal_total": 18,
+        "cal_acc_pct": 100.0,
+        "unseen_correct": 14,
+        "unseen_total": 14,
+        "unseen_acc_pct": 100.0,
+        "samples": [
+          {
+            "prompt": "00000§",
+            "expected": "0",
+            "got": "0",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "10000§",
+            "expected": "2",
+            "got": "2",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "01000§",
+            "expected": "2",
+            "got": "2",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "11000§",
+            "expected": "0",
+            "got": "0",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "00100§",
+            "expected": "1",
+            "got": "1",
+            "ok": true,
+            "unseen": true
+          }
+        ],
+        "failures": []
+      },
+      "B": {
+        "total_correct": 47,
+        "total": 48,
+        "total_acc_pct": 97.92,
+        "cal_correct": 24,
+        "cal_total": 24,
+        "cal_acc_pct": 100.0,
+        "unseen_correct": 23,
+        "unseen_total": 24,
+        "unseen_acc_pct": 95.83,
+        "samples": [
+          {
+            "prompt": "1000¤",
+            "expected": "A",
+            "got": "A",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "1001¤",
+            "expected": "B",
+            "got": "B",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "1002¤",
+            "expected": "E",
+            "got": "E",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "1003¤",
+            "expected": "J",
+            "got": "J",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "1010¤",
+            "expected": "B",
+            "got": "B",
+            "ok": true,
+            "unseen": false
+          }
+        ],
+        "failures": [
+          {
+            "prompt": "2023¤",
+            "expected": "U",
+            "got": "W",
+            "unseen": true
+          }
+        ]
+      },
+      "C": {
+        "total_correct": 64,
+        "total": 64,
+        "total_acc_pct": 100.0,
+        "cal_correct": 24,
+        "cal_total": 24,
+        "cal_acc_pct": 100.0,
+        "unseen_correct": 40,
+        "unseen_total": 40,
+        "unseen_acc_pct": 100.0,
+        "samples": [
+          {
+            "prompt": "A00¶",
+            "expected": "0",
+            "got": "0",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "A01¶",
+            "expected": "1",
+            "got": "1",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "A02¶",
+            "expected": "2",
+            "got": "2",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "A03¶",
+            "expected": "3",
+            "got": "3",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "A10¶",
+            "expected": "1",
+            "got": "1",
+            "ok": true,
+            "unseen": false
+          }
+        ],
+        "failures": []
+      }
+    },
+    "cocompiled_all_3": {
+      "A": {
+        "total_correct": 32,
+        "total": 32,
+        "total_acc_pct": 100.0,
+        "cal_correct": 18,
+        "cal_total": 18,
+        "cal_acc_pct": 100.0,
+        "unseen_correct": 14,
+        "unseen_total": 14,
+        "unseen_acc_pct": 100.0,
+        "samples": [
+          {
+            "prompt": "00000§",
+            "expected": "0",
+            "got": "0",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "10000§",
+            "expected": "2",
+            "got": "2",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "01000§",
+            "expected": "2",
+            "got": "2",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "11000§",
+            "expected": "0",
+            "got": "0",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "00100§",
+            "expected": "1",
+            "got": "1",
+            "ok": true,
+            "unseen": true
+          }
+        ],
+        "failures": []
+      },
+      "B": {
+        "total_correct": 47,
+        "total": 48,
+        "total_acc_pct": 97.92,
+        "cal_correct": 24,
+        "cal_total": 24,
+        "cal_acc_pct": 100.0,
+        "unseen_correct": 23,
+        "unseen_total": 24,
+        "unseen_acc_pct": 95.83,
+        "samples": [
+          {
+            "prompt": "1000¤",
+            "expected": "A",
+            "got": "A",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "1001¤",
+            "expected": "B",
+            "got": "B",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "1002¤",
+            "expected": "E",
+            "got": "E",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "1003¤",
+            "expected": "J",
+            "got": "J",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "1010¤",
+            "expected": "B",
+            "got": "B",
+            "ok": true,
+            "unseen": false
+          }
+        ],
+        "failures": [
+          {
+            "prompt": "2023¤",
+            "expected": "U",
+            "got": "W",
+            "unseen": true
+          }
+        ]
+      },
+      "C": {
+        "total_correct": 64,
+        "total": 64,
+        "total_acc_pct": 100.0,
+        "cal_correct": 24,
+        "cal_total": 24,
+        "cal_acc_pct": 100.0,
+        "unseen_correct": 40,
+        "unseen_total": 40,
+        "unseen_acc_pct": 100.0,
+        "samples": [
+          {
+            "prompt": "A00¶",
+            "expected": "0",
+            "got": "0",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "A01¶",
+            "expected": "1",
+            "got": "1",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "A02¶",
+            "expected": "2",
+            "got": "2",
+            "ok": true,
+            "unseen": false
+          },
+          {
+            "prompt": "A03¶",
+            "expected": "3",
+            "got": "3",
+            "ok": true,
+            "unseen": true
+          },
+          {
+            "prompt": "A10¶",
+            "expected": "1",
+            "got": "1",
+            "ok": true,
+            "unseen": false
+          }
+        ],
+        "failures": []
+      }
+    },
+    "crosstalk_delta_pct": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0
+    }
+  },
+  "routing_selectivity_matrix": {
+    "program_A_prompts": {
+      "bank_A": {
+        "topk_rate_pct": 100.0,
+        "top1_rate_pct": 100.0,
+        "hits_by_layer": {
+          "L1": 32,
+          "L34": 32,
+          "L36": 32,
+          "L37": 32,
+          "L39": 32
+        },
+        "tokens_measured": 32
+      },
+      "bank_B": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 32
+      },
+      "bank_C": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 32
+      }
+    },
+    "program_B_prompts": {
+      "bank_A": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 48
+      },
+      "bank_B": {
+        "topk_rate_pct": 100.0,
+        "top1_rate_pct": 100.0,
+        "hits_by_layer": {
+          "L1": 48,
+          "L34": 48,
+          "L36": 48,
+          "L37": 48,
+          "L39": 48
+        },
+        "tokens_measured": 48
+      },
+      "bank_C": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 48
+      }
+    },
+    "program_C_prompts": {
+      "bank_A": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 64
+      },
+      "bank_B": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 64
+      },
+      "bank_C": {
+        "topk_rate_pct": 100.0,
+        "top1_rate_pct": 100.0,
+        "hits_by_layer": {
+          "L1": 64,
+          "L34": 64,
+          "L36": 64,
+          "L37": 64,
+          "L39": 64
+        },
+        "tokens_measured": 64
+      }
+    },
+    "wiki2_test_all_layers": {
+      "bank_A": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 16384
+      },
+      "bank_B": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 16384
+      },
+      "bank_C": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L1": 0,
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 16384
+      }
+    },
+    "wiki2_test_core_layers": {
+      "bank_A": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 16384
+      },
+      "bank_B": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 16384
+      },
+      "bank_C": {
+        "topk_rate_pct": 0.0,
+        "top1_rate_pct": 0.0,
+        "hits_by_layer": {
+          "L34": 0,
+          "L36": 0,
+          "L37": 0,
+          "L39": 0
+        },
+        "tokens_measured": 16384
+      }
+    }
+  },
+  "dense_vs_sparse_moe_comparison": [
+    {
+      "system": "Sparse-MoE Pure Compute Core (Qwen3.6-35B-A3B, L34/36/37/39)",
+      "architecture": "Sparse MoE (256 experts, top-8)",
+      "shared_mlp_neurons_evicted": 0,
+      "cold_experts_used": 12,
+      "wiki2_test_stock_ppl": 8.637956,
+      "wiki2_test_compiled_ppl": 8.637828,
+      "wiki2_test_delta_ppl": -0.000128,
+      "bit_exact_token_pct": 96.7834,
+      "chat_exact_match": "4/4",
+      "multi_tenant_isolation": "Hardware Top-K Disjoint Cold Experts (0% crosstalk)"
+    },
+    {
+      "system": "Sparse-MoE End-to-End 3-Program Co-Compiled (Qwen3.6-35B-A3B, Banks A+B+C)",
+      "architecture": "Sparse MoE (256 experts, top-8)",
+      "shared_mlp_neurons_evicted": 0,
+      "cold_experts_used": 15,
+      "wiki2_test_stock_ppl": 8.637956,
+      "wiki2_test_compiled_ppl": 8.641264,
+      "wiki2_test_delta_ppl": 0.003308,
+      "bit_exact_token_pct": 75.8728,
+      "chat_exact_match": "4/4",
+      "multi_tenant_isolation": "Hardware Top-K Disjoint Cold Experts (0% crosstalk)"
+    },
+    {
+      "system": "MoE Ablation: Dense-Style 48D P_keep Subspace Eviction (Qwen3.6-35B-A3B)",
+      "architecture": "Sparse MoE with global P_keep eviction",
+      "shared_mlp_neurons_evicted": 0,
+      "cold_experts_used": 0,
+      "wiki2_test_stock_ppl": 8.637956,
+      "wiki2_test_compiled_ppl": 9.211666,
+      "wiki2_test_delta_ppl": 0.57371,
+      "bit_exact_token_pct": 0.0,
+      "chat_exact_match": "N/A",
+      "multi_tenant_isolation": "Global subspace perturbation"
+    },
+    {
+      "system": "Dense Qwen3-8B Pi-2 Backprop Trainer (Wishart N=256, exp_limitation_fixes)",
+      "architecture": "Dense Transformer (36L, d=4096)",
+      "shared_mlp_neurons_evicted": 1400,
+      "cold_experts_used": 0,
+      "wiki2_test_stock_ppl": 14.2025,
+      "wiki2_test_compiled_ppl": 14.5743,
+      "wiki2_test_delta_ppl": 0.3718,
+      "bit_exact_token_pct": 0.0,
+      "chat_exact_match": "0/4 (0 loops)",
+      "multi_tenant_isolation": "Shared dense bus + shared MLP"
+    },
+    {
+      "system": "Dense Qwen3-8B Pi-1 Quantum Simulator (Wishart N=256, exp_limitation_fixes)",
+      "architecture": "Dense Transformer (36L, d=4096)",
+      "shared_mlp_neurons_evicted": 2100,
+      "cold_experts_used": 0,
+      "wiki2_test_stock_ppl": 14.2025,
+      "wiki2_test_compiled_ppl": 14.8453,
+      "wiki2_test_delta_ppl": 0.6428,
+      "bit_exact_token_pct": 0.0,
+      "chat_exact_match": "0/4 (0 loops)",
+      "multi_tenant_isolation": "Shared dense bus + shared MLP"
+    },
+    {
+      "system": "Dense Qwen3-8B Pi-3C 3D Raycaster (Wishart N=256, exp_limitation_fixes)",
+      "architecture": "Dense Transformer (36L, d=4096)",
+      "shared_mlp_neurons_evicted": 3200,
+      "cold_experts_used": 0,
+      "wiki2_test_stock_ppl": 14.2025,
+      "wiki2_test_compiled_ppl": 15.0273,
+      "wiki2_test_delta_ppl": 0.8247,
+      "bit_exact_token_pct": 0.0,
+      "chat_exact_match": "0/4 (0 loops)",
+      "multi_tenant_isolation": "Shared dense bus + shared MLP"
+    },
+    {
+      "system": "Dense Qwen3-8B Omicron-6 16-Bit CPU (Wishart N=256, exp_limitation_fixes)",
+      "architecture": "Dense Transformer (36L, d=4096)",
+      "shared_mlp_neurons_evicted": 4800,
+      "cold_experts_used": 0,
+      "wiki2_test_stock_ppl": 14.2025,
+      "wiki2_test_compiled_ppl": 17.8828,
+      "wiki2_test_delta_ppl": 3.6803,
+      "bit_exact_token_pct": 0.0,
+      "chat_exact_match": "0/4 (0 loops)",
+      "multi_tenant_isolation": "Shared dense bus + shared MLP"
+    }
+  ]
+}
