@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Benign Example 4: Contrastive Phrasing-Nullspace Whitening & Hard-Negative Router Guard.
+"""Synthetic Primitive Illustration 4: Phrasing-Nullspace Whitening & Hard-Negative Guard (CPU).
+
+NOTE: This script is a standalone synthetic CPU illustration of contrastive phrasing-nullspace
+whitening and hard-negative router guarding—it is NOT a pretrained-host evaluation. For a
+complete end-to-end pretrained-host compilation and evaluation on stock `Qwen/Qwen3.6-35B-A3B`,
+see `examples/reproduce_qwen36_3tenant_alu.py`.
 
 Illustrates the natural-language " =" trigger repair evaluated in the paper:
   1. Naive ridge fitting overfit to a few prompt templates collapses on unseen phrasings

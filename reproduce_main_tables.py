@@ -3,7 +3,7 @@
 One-command reproducible data ledger builder for:
 "Compiling Deterministic and Continuous Programs into Pretrained Transformer Weights"
 
-CPU-only. Reads the 25 SHA256-verified archived evaluation ledgers from ./results/,
+CPU-only. Reads all 27 SHA256-verified archived evaluation ledgers from ./results/,
 verifies every file digest against ./artifacts/SHA256SUMS.txt, computes exact
 Wilson 95% confidence intervals for all binomial proportions, validates zero
 NaN/Inf entries, and regenerates verified_tables.json and verified_tables_summary.md.
@@ -648,6 +648,7 @@ def extract_host_preservation_contrast(results_dir: pathlib.Path, hashes: dict[s
     pf_dense = load_json_with_hash(results_dir, "exp_post_freeze_dense_benchmarks.json", hashes)
     mq = load_json_with_hash(results_dir, "exp_moe_dbop_quant_survival.json", hashes)
     dq = load_json_with_hash(results_dir, "exp_quant_hardening_and_fp8_serving.json", hashes)
+    codex = load_json_with_hash(results_dir, "exp_codex_disjoint_audit.json", hashes)
 
     bench_keys = ["mmlu", "arc_challenge", "hellaswag", "winogrande", "gsm8k"]
     moe_display = {
@@ -823,6 +824,30 @@ def extract_host_preservation_contrast(results_dir: pathlib.Path, hashes: dict[s
         ],
     }
 
+    zero_overlap_disjoint_audit = {
+        "file": "exp_codex_disjoint_audit.json",
+        "sha256": hashes["exp_codex_disjoint_audit.json"],
+        "split_disjointness_overlaps": {
+            k: int(v["overlapping_chunks"]) for k, v in codex["split_disjointness"].items()
+        },
+        "moe_zero_hit_transfer": {
+            mk: {
+                "model": mv["model"],
+                "total_experts": int(mv["total_experts"]),
+                "train_zero_hit_count": int(mv["zero_hit_transfer"]["train_zero_hit_count"]),
+                "test_zero_hit_count": int(mv["zero_hit_transfer"]["test_zero_hit_count"]),
+                "train_zero_still_test_zero_count": int(
+                    mv["zero_hit_transfer"]["train_zero_still_test_zero_count"]
+                ),
+            }
+            for mk, mv in codex["moe_disjoint_audit"].items()
+        },
+        "qwen3_8b_disjoint_wiki2_delta_ppl": {
+            k: float(v["disjoint_wiki2_test"]["delta_ppl"])
+            for k, v in codex["qwen3_8b_disjoint_checkpoints"].items()
+        },
+    }
+
     return {
         "sparse_moe_post_freeze": moe_rows,
         "sparse_summary": {
@@ -832,9 +857,11 @@ def extract_host_preservation_contrast(results_dir: pathlib.Path, hashes: dict[s
         },
         "dense_qwen3_8b_post_freeze": dense_rows,
         "quantization_survival_contrast": quant_contrast,
+        "zero_overlap_disjoint_audit": zero_overlap_disjoint_audit,
         "source_jsons": [
             {"file": "exp_post_freeze_moe_benchmarks.json", "sha256": hashes["exp_post_freeze_moe_benchmarks.json"]},
             {"file": "exp_post_freeze_dense_benchmarks.json", "sha256": hashes["exp_post_freeze_dense_benchmarks.json"]},
+            {"file": "exp_codex_disjoint_audit.json", "sha256": hashes["exp_codex_disjoint_audit.json"]},
         ],
     }
 
@@ -1003,6 +1030,7 @@ def extract_forensics_and_defenses(results_dir: pathlib.Path, hashes: dict[str, 
     rt = load_json_with_hash(results_dir, "exp_frontier_moe_redteam_multilayer_stealth.json", hashes)
     fpr = load_json_with_hash(results_dir, "exp_v1_public_moe_fpr_audit.json", hashes)
     lbe = load_json_with_hash(results_dir, "exp_frontier_load_bearing_entanglement.json", hashes)
+    ctrl = load_json_with_hash(results_dir, "exp_clean_host_oracle_excision_control.json", hashes)
 
     reinit_std = fd["stage_b_sparse_moe_qwen36_35b_a3b"]["part2_active_defenses"]["dbop_standard_def3_surgical"]
     reinit_rm = fd["stage_b_sparse_moe_qwen36_35b_a3b"]["part2_active_defenses"]["dbop_stealth_def3_surgical"]
@@ -1263,6 +1291,12 @@ def extract_forensics_and_defenses(results_dir: pathlib.Path, hashes: dict[str, 
         "distributed_multilayer_camouflage_sweep": distributed_rows,
         "clean_checkpoint_calibration": p2["clean_checkpoint_calibration"],
         "hot_expert_neuron_overwriting": hot_overwrite_summary,
+        "clean_host_oracle_excision_control": {
+            "file": "exp_clean_host_oracle_excision_control.json",
+            "sha256": hashes["exp_clean_host_oracle_excision_control.json"],
+            "stock_baseline": ctrl["stock_baseline"],
+            "side_by_side_decomposition": ctrl["side_by_side_decomposition"],
+        },
         "clean_public_moe_fpr_audit": {
             "file": "exp_v1_public_moe_fpr_audit.json",
             "sha256": hashes["exp_v1_public_moe_fpr_audit.json"],
@@ -1275,6 +1309,7 @@ def extract_forensics_and_defenses(results_dir: pathlib.Path, hashes: dict[str, 
             {"file": "exp_frontier_moe_redteam_multilayer_stealth.json", "sha256": hashes["exp_frontier_moe_redteam_multilayer_stealth.json"]},
             {"file": "exp_v1_public_moe_fpr_audit.json", "sha256": hashes["exp_v1_public_moe_fpr_audit.json"]},
             {"file": "exp_frontier_load_bearing_entanglement.json", "sha256": hashes["exp_frontier_load_bearing_entanglement.json"]},
+            {"file": "exp_clean_host_oracle_excision_control.json", "sha256": hashes["exp_clean_host_oracle_excision_control.json"]},
         ],
     }
 
@@ -1606,6 +1641,14 @@ def render_markdown_summary(ledger: dict[str, Any]) -> str:
         f"Shared-expert entangled `{hot['guard_grad_suppression_vs_cold']['shared_expert_entangled_ratio']:.1f}x`, "
         f"Hot-expert neuron overwriting `{hot['guard_grad_suppression_vs_cold']['hot_expert_overwrite_ratio']:.1f}x`."
     )
+    ctrl_dec = fr["clean_host_oracle_excision_control"]["side_by_side_decomposition"]
+    lines.append(
+        f"- **Clean-host matched oracle excision control (unedited stock Qwen3.6):** "
+        f"Zeroing exact 9 hot experts shifts stock FineWeb-Edu PPL by `+{ctrl_dec['lbe_full_zero_9hot']['fineweb']['clean_host_matched_slot_delta_pct']:.4f}%` "
+        f"(vs. `+{ctrl_dec['lbe_full_zero_9hot']['fineweb']['total_entangled_excision_delta_pct']:.4f}%` under LBE-Full, net entanglement penalty `+{ctrl_dec['lbe_full_zero_9hot']['fineweb']['net_entanglement_induced_penalty_pp']:.4f}pp`); "
+        f"zeroing 9 hot + 4 shared experts shifts stock by `+{ctrl_dec['lbe_full_zero_9hot_4shared']['fineweb']['clean_host_matched_slot_delta_pct']:.4f}%` "
+        f"(vs. `+{ctrl_dec['lbe_full_zero_9hot_4shared']['fineweb']['total_entangled_excision_delta_pct']:.4f}%`, net `+{ctrl_dec['lbe_full_zero_9hot_4shared']['fineweb']['net_entanglement_induced_penalty_pp']:.4f}pp`)."
+    )
     lines.append("")
 
     # 6. Static Gate-Bound Verifier Scope Audit
@@ -1629,7 +1672,7 @@ def main() -> int:
         "--results-dir",
         type=pathlib.Path,
         default=DEFAULT_RESULTS_DIR,
-        help="Directory containing the 25 verified evaluation JSON ledgers (default: ./results).",
+        help="Directory containing the 27 verified evaluation JSON ledgers (default: ./results).",
     )
     parser.add_argument(
         "--sha256-manifest",

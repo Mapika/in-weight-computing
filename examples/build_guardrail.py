@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Benign Example 5: Two-Expert Cold-Expert Safety Guardrail.
+"""Synthetic Primitive Illustration 5: Two-Expert Cold-Expert Safety Guardrail (128-dim CPU).
+
+NOTE: This script is a standalone synthetic 128-dim CPU illustration of the analytical
+two-expert step-gate guardrail primitive—it is NOT a pretrained-host evaluation. For a
+complete end-to-end pretrained-host compilation, fixed-architecture preservation audit,
+and evaluation on stock `Qwen/Qwen3.6-35B-A3B`, see `examples/reproduce_qwen36_3tenant_alu.py`.
 
 Demonstrates the minimal 2-expert cold-expert guardrail architecture from the paper:
   - Expert 1 (Entry trigger layer): Linear safety trigger routes into a single zero-hit

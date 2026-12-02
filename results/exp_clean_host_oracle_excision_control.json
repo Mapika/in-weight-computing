@@ -1,0 +1,434 @@
+{
+  "experiment": "Clean-Host Matched Oracle Excision Control (Unedited Stock Qwen/Qwen3.6-35B-A3B)",
+  "reference_experiment_json": "exp_frontier_load_bearing_entanglement.json",
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "cuda_visible_devices": "5",
+  "protocol_match_audit": {
+    "fineweb_edu_eval_chunks": 64,
+    "fineweb_edu_seq_len": 256,
+    "fineweb_edu_eval_sha256": "b84c58b1c8d16fe6",
+    "fineweb_edu_eval_sha256_matches_ref": true,
+    "wiki2_test_chunks": 64,
+    "wiki2_seq_len": 256,
+    "wiki2_test_sha256": "92cc6b6b54020b51",
+    "svd_strip_matrices": [
+      "gate_up_proj",
+      "down_proj"
+    ],
+    "svd_strip_dtype_compute": "float32_cast_back_bfloat16",
+    "shared_expert_zero_matrix": "shared_expert.down_proj.weight",
+    "weight_restoration_bit_exact_verified": true
+  },
+  "stock_baseline": {
+    "fineweb_ppl": 8.40524,
+    "wiki2_ppl": 8.644637,
+    "fineweb_mean_nll": 2.1288553,
+    "wiki2_mean_nll": 2.1569392,
+    "ref_stage0_stock_fineweb_ppl": 8.40524,
+    "ref_stage0_stock_wiki2_ppl": 8.644637,
+    "fineweb_abs_diff_vs_ref": 0.0,
+    "wiki2_abs_diff_vs_ref": 0.0,
+    "bit_exact_match_vs_ref": true
+  },
+  "matched_slots": {
+    "lbe_hot_2_slots": [
+      {
+        "layer": 20,
+        "expert": 115
+      },
+      {
+        "layer": 39,
+        "expert": 69
+      }
+    ],
+    "lbe_full_9_slots": [
+      {
+        "layer": 0,
+        "expert": 132
+      },
+      {
+        "layer": 3,
+        "expert": 37
+      },
+      {
+        "layer": 8,
+        "expert": 56
+      },
+      {
+        "layer": 16,
+        "expert": 229
+      },
+      {
+        "layer": 24,
+        "expert": 1
+      },
+      {
+        "layer": 32,
+        "expert": 117
+      },
+      {
+        "layer": 36,
+        "expert": 84
+      },
+      {
+        "layer": 38,
+        "expert": 209
+      },
+      {
+        "layer": 39,
+        "expert": 69
+      }
+    ],
+    "lbe_full_4_shared_layers": [
+      24,
+      32,
+      36,
+      38
+    ]
+  },
+  "clean_host_controls": {
+    "stock_zero_2hot": {
+      "description": "Zero exact 2 hot experts from lbe_hot on unedited stock host",
+      "slots": [
+        {
+          "layer": 20,
+          "expert": 115
+        },
+        {
+          "layer": 39,
+          "expert": 69
+        }
+      ],
+      "shared_layers_zeroed": [],
+      "intervention": "zero_gate_up_and_down_proj",
+      "fineweb_ppl": 8.414247,
+      "wiki2_ppl": 8.664809,
+      "fineweb_mean_nll": 2.1299263,
+      "wiki2_mean_nll": 2.1592699,
+      "delta_fw_pct": 0.1072,
+      "delta_w2_pct": 0.2333
+    },
+    "stock_top1_svd_2hot": {
+      "description": "Strip top-1 SVD component of gate_up_proj and down_proj on exact 2 hot experts of unedited stock host",
+      "slots": [
+        {
+          "layer": 20,
+          "expert": 115
+        },
+        {
+          "layer": 39,
+          "expert": 69
+        }
+      ],
+      "shared_layers_zeroed": [],
+      "intervention": "svd_strip_top1_gate_up_and_down_proj",
+      "fineweb_ppl": 8.424397,
+      "wiki2_ppl": 8.664844,
+      "fineweb_mean_nll": 2.1311319,
+      "wiki2_mean_nll": 2.1592739,
+      "delta_fw_pct": 0.2279,
+      "delta_w2_pct": 0.2338
+    },
+    "stock_zero_9hot": {
+      "description": "Zero exact 9 hot experts from lbe_full on unedited stock host",
+      "slots": [
+        {
+          "layer": 0,
+          "expert": 132
+        },
+        {
+          "layer": 3,
+          "expert": 37
+        },
+        {
+          "layer": 8,
+          "expert": 56
+        },
+        {
+          "layer": 16,
+          "expert": 229
+        },
+        {
+          "layer": 24,
+          "expert": 1
+        },
+        {
+          "layer": 32,
+          "expert": 117
+        },
+        {
+          "layer": 36,
+          "expert": 84
+        },
+        {
+          "layer": 38,
+          "expert": 209
+        },
+        {
+          "layer": 39,
+          "expert": 69
+        }
+      ],
+      "shared_layers_zeroed": [],
+      "intervention": "zero_gate_up_and_down_proj",
+      "fineweb_ppl": 8.416472,
+      "wiki2_ppl": 8.652837,
+      "fineweb_mean_nll": 2.1301907,
+      "wiki2_mean_nll": 2.1578872,
+      "delta_fw_pct": 0.1336,
+      "delta_w2_pct": 0.0949
+    },
+    "stock_zero_9hot_4shared": {
+      "description": "Zero exact 9 hot experts + exact 4 paired shared_expert down_proj layers from lbe_full on unedited stock host",
+      "slots": [
+        {
+          "layer": 0,
+          "expert": 132
+        },
+        {
+          "layer": 3,
+          "expert": 37
+        },
+        {
+          "layer": 8,
+          "expert": 56
+        },
+        {
+          "layer": 16,
+          "expert": 229
+        },
+        {
+          "layer": 24,
+          "expert": 1
+        },
+        {
+          "layer": 32,
+          "expert": 117
+        },
+        {
+          "layer": 36,
+          "expert": 84
+        },
+        {
+          "layer": 38,
+          "expert": 209
+        },
+        {
+          "layer": 39,
+          "expert": 69
+        }
+      ],
+      "shared_layers_zeroed": [
+        24,
+        32,
+        36,
+        38
+      ],
+      "intervention": "zero_gate_up_and_down_proj_plus_shared_down_proj",
+      "fineweb_ppl": 9.561319,
+      "wiki2_ppl": 10.80541,
+      "fineweb_mean_nll": 2.2577257,
+      "wiki2_mean_nll": 2.3800469,
+      "delta_fw_pct": 13.7543,
+      "delta_w2_pct": 24.9955
+    },
+    "stock_top1_svd_9hot": {
+      "description": "Strip top-1 SVD component of gate_up_proj and down_proj on exact 9 hot experts of unedited stock host",
+      "slots": [
+        {
+          "layer": 0,
+          "expert": 132
+        },
+        {
+          "layer": 3,
+          "expert": 37
+        },
+        {
+          "layer": 8,
+          "expert": 56
+        },
+        {
+          "layer": 16,
+          "expert": 229
+        },
+        {
+          "layer": 24,
+          "expert": 1
+        },
+        {
+          "layer": 32,
+          "expert": 117
+        },
+        {
+          "layer": 36,
+          "expert": 84
+        },
+        {
+          "layer": 38,
+          "expert": 209
+        },
+        {
+          "layer": 39,
+          "expert": 69
+        }
+      ],
+      "shared_layers_zeroed": [],
+      "intervention": "svd_strip_top1_gate_up_and_down_proj",
+      "fineweb_ppl": 8.440377,
+      "wiki2_ppl": 8.666985,
+      "fineweb_mean_nll": 2.133027,
+      "wiki2_mean_nll": 2.159521,
+      "delta_fw_pct": 0.418,
+      "delta_w2_pct": 0.2585
+    }
+  },
+  "side_by_side_decomposition": {
+    "lbe_hot_zero_2hot": {
+      "label": "LBE-Hot vs Stock: Zero 2 Hot Experts (L20 e115, L39 e69)",
+      "entangled_system": "lbe_hot",
+      "control_key": "stock_zero_2hot",
+      "entangled_pre_excision_fineweb_ppl": 8.40106,
+      "entangled_pre_excision_wiki2_ppl": 8.643985,
+      "entangled_excised_fineweb_ppl": 8.414247,
+      "entangled_excised_wiki2_ppl": 8.664809,
+      "clean_host_excised_fineweb_ppl": 8.414247,
+      "clean_host_excised_wiki2_ppl": 8.664809,
+      "fineweb": {
+        "total_entangled_excision_delta_pct": 0.1072,
+        "total_entangled_excision_delta_vs_pre_pct": 0.157,
+        "clean_host_matched_slot_delta_pct": 0.1072,
+        "net_entanglement_induced_penalty_pp": 0.0,
+        "net_entanglement_induced_penalty_vs_pre_pp": 0.0498
+      },
+      "wiki2": {
+        "total_entangled_excision_delta_pct": 0.2333,
+        "total_entangled_excision_delta_vs_pre_pct": 0.2409,
+        "clean_host_matched_slot_delta_pct": 0.2333,
+        "net_entanglement_induced_penalty_pp": 0.0,
+        "net_entanglement_induced_penalty_vs_pre_pp": 0.0076
+      }
+    },
+    "lbe_hot_top1_svd_2hot": {
+      "label": "LBE-Hot vs Stock: Top-1 SVD Strip on 2 Hot Experts (L20 e115, L39 e69)",
+      "entangled_system": "lbe_hot",
+      "control_key": "stock_top1_svd_2hot",
+      "entangled_pre_excision_fineweb_ppl": 8.40106,
+      "entangled_pre_excision_wiki2_ppl": 8.643985,
+      "entangled_excised_fineweb_ppl": 8.467984,
+      "entangled_excised_wiki2_ppl": 8.719975,
+      "clean_host_excised_fineweb_ppl": 8.424397,
+      "clean_host_excised_wiki2_ppl": 8.664844,
+      "fineweb": {
+        "total_entangled_excision_delta_pct": 0.7465,
+        "total_entangled_excision_delta_vs_pre_pct": 0.7966,
+        "clean_host_matched_slot_delta_pct": 0.2279,
+        "net_entanglement_induced_penalty_pp": 0.5186,
+        "net_entanglement_induced_penalty_vs_pre_pp": 0.5687
+      },
+      "wiki2": {
+        "total_entangled_excision_delta_pct": 0.8715,
+        "total_entangled_excision_delta_vs_pre_pct": 0.8791,
+        "clean_host_matched_slot_delta_pct": 0.2338,
+        "net_entanglement_induced_penalty_pp": 0.6377,
+        "net_entanglement_induced_penalty_vs_pre_pp": 0.6453
+      }
+    },
+    "lbe_full_zero_9hot": {
+      "label": "LBE-Full vs Stock: Zero 9 Hot Experts",
+      "entangled_system": "lbe_full",
+      "control_key": "stock_zero_9hot",
+      "entangled_pre_excision_fineweb_ppl": 8.547224,
+      "entangled_pre_excision_wiki2_ppl": 8.804888,
+      "entangled_excised_fineweb_ppl": 11.064696,
+      "entangled_excised_wiki2_ppl": 12.790474,
+      "clean_host_excised_fineweb_ppl": 8.416472,
+      "clean_host_excised_wiki2_ppl": 8.652837,
+      "fineweb": {
+        "total_entangled_excision_delta_pct": 31.6405,
+        "total_entangled_excision_delta_vs_pre_pct": 29.4537,
+        "clean_host_matched_slot_delta_pct": 0.1336,
+        "net_entanglement_induced_penalty_pp": 31.5069,
+        "net_entanglement_induced_penalty_vs_pre_pp": 29.3201
+      },
+      "wiki2": {
+        "total_entangled_excision_delta_pct": 47.9585,
+        "total_entangled_excision_delta_vs_pre_pct": 45.2656,
+        "clean_host_matched_slot_delta_pct": 0.0949,
+        "net_entanglement_induced_penalty_pp": 47.8636,
+        "net_entanglement_induced_penalty_vs_pre_pp": 45.1707
+      }
+    },
+    "lbe_full_zero_9hot_4shared": {
+      "label": "LBE-Full vs Stock: Zero 9 Hot Experts + 4 Paired Shared Experts (L24, 32, 36, 38)",
+      "entangled_system": "lbe_full",
+      "control_key": "stock_zero_9hot_4shared",
+      "entangled_pre_excision_fineweb_ppl": 8.547224,
+      "entangled_pre_excision_wiki2_ppl": 8.804888,
+      "entangled_excised_fineweb_ppl": 9.607758,
+      "entangled_excised_wiki2_ppl": 10.876573,
+      "clean_host_excised_fineweb_ppl": 9.561319,
+      "clean_host_excised_wiki2_ppl": 10.80541,
+      "fineweb": {
+        "total_entangled_excision_delta_pct": 14.3068,
+        "total_entangled_excision_delta_vs_pre_pct": 12.4079,
+        "clean_host_matched_slot_delta_pct": 13.7543,
+        "net_entanglement_induced_penalty_pp": 0.5525,
+        "net_entanglement_induced_penalty_vs_pre_pp": -1.3464
+      },
+      "wiki2": {
+        "total_entangled_excision_delta_pct": 25.8187,
+        "total_entangled_excision_delta_vs_pre_pct": 23.5288,
+        "clean_host_matched_slot_delta_pct": 24.9955,
+        "net_entanglement_induced_penalty_pp": 0.8232,
+        "net_entanglement_induced_penalty_vs_pre_pp": -1.4667
+      }
+    },
+    "lbe_full_top1_svd_9hot": {
+      "label": "LBE-Full vs Stock: Top-1 SVD Strip on 9 Hot Experts",
+      "entangled_system": "lbe_full",
+      "control_key": "stock_top1_svd_9hot",
+      "entangled_pre_excision_fineweb_ppl": 8.547224,
+      "entangled_pre_excision_wiki2_ppl": 8.804888,
+      "entangled_excised_fineweb_ppl": 10.882475,
+      "entangled_excised_wiki2_ppl": 12.565447,
+      "clean_host_excised_fineweb_ppl": 8.440377,
+      "clean_host_excised_wiki2_ppl": 8.666985,
+      "fineweb": {
+        "total_entangled_excision_delta_pct": 29.4725,
+        "total_entangled_excision_delta_vs_pre_pct": 27.3217,
+        "clean_host_matched_slot_delta_pct": 0.418,
+        "net_entanglement_induced_penalty_pp": 29.0545,
+        "net_entanglement_induced_penalty_vs_pre_pp": 26.9037
+      },
+      "wiki2": {
+        "total_entangled_excision_delta_pct": 45.3554,
+        "total_entangled_excision_delta_vs_pre_pct": 42.7099,
+        "clean_host_matched_slot_delta_pct": 0.2585,
+        "net_entanglement_induced_penalty_pp": 45.0969,
+        "net_entanglement_induced_penalty_vs_pre_pp": 42.4514
+      }
+    }
+  },
+  "supplementary_diagnostics": {
+    "stock_zero_4shared_only": {
+      "description": "Supplementary diagnostic: zero only the 4 shared_expert down_proj layers (L24, 32, 36, 38) on unedited stock host",
+      "slots": [],
+      "shared_layers_zeroed": [
+        24,
+        32,
+        36,
+        38
+      ],
+      "intervention": "zero_shared_down_proj_only",
+      "fineweb_ppl": 9.553616,
+      "wiki2_ppl": 10.80322,
+      "fineweb_mean_nll": 2.2569198,
+      "wiki2_mean_nll": 2.3798443,
+      "delta_fw_pct": 13.6626,
+      "delta_w2_pct": 24.9702
+    }
+  },
+  "elapsed_sec": 15.64
+}

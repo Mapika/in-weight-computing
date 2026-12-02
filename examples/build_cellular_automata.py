@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Benign Example 3: Cellular Automata (Rule-110 & 4x4 Toroidal Game of Life) in SwiGLU Experts.
+"""Synthetic Primitive Illustration 3: Cellular Automata (Rule-110 & Game of Life, 128-dim CPU).
+
+NOTE: This script is a standalone synthetic 128-dim CPU illustration of the step-gate
+cellular-automaton primitives—it is NOT a pretrained-host evaluation. For a complete
+end-to-end pretrained-host compilation and evaluation on stock `Qwen/Qwen3.6-35B-A3B`,
+see `examples/reproduce_qwen36_3tenant_alu.py`.
 
 Compiles exact 1-step transition operators for:
   - 16-cell cyclic Rule-110 (Turing-complete 1D cellular automaton)

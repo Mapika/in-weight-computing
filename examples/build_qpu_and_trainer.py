@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Benign Example 2: Co-Compiled 4-Qubit QPU Born Readout & In-Weight Backprop Step.
+"""Synthetic Primitive Illustration 2: 4-Qubit QPU Born Readout & In-Weight Backprop Step (128-dim CPU).
+
+NOTE: This script is a standalone synthetic 128-dim CPU illustration of the continuous
+real-arithmetic SwiGLU primitives—it is NOT a pretrained-host evaluation. For a complete
+end-to-end pretrained-host compilation, fixed-architecture preservation audit, and evaluation
+on stock `Qwen/Qwen3.6-35B-A3B`, see `examples/reproduce_qwen36_3tenant_alu.py`.
 
 Demonstrates the two continuous real-arithmetic primitives used in the co-compiled
 scientific engines:

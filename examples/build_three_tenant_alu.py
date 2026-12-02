@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Benign Example 1: 3-Tenant Bit-Exact ALU & Quadratic Coprocessor via Cold-Expert DBOP.
+"""Synthetic Primitive Illustration 1: 3-Tenant ALU & Quadratic Primitives (128-dim CPU).
+
+NOTE: This script is a standalone synthetic 128-dim CPU illustration of the analytical
+DBOP circuit primitives—it is NOT a pretrained-host evaluation. For the complete end-to-end
+pretrained-host compilation and evaluation on stock `Qwen/Qwen3.6-35B-A3B`, see
+`examples/reproduce_qwen36_3tenant_alu.py`.
 
 Demonstrates analytical compilation of three independent programs into disjoint cold-expert
 banks with mutually orthogonal beacons and zero cross-tenant crosstalk:

@@ -52,11 +52,11 @@ from forensics.scan_moe_checkpoint import (
 # 1. SHA256 Manifest & One-Command Table Reproduction
 # ---------------------------------------------------------------------------
 
-def test_sha256_manifest_all_25_jsons():
+def test_sha256_manifest_all_27_jsons():
     manifest_path = REPO_ROOT / "artifacts" / "SHA256SUMS.txt"
     assert manifest_path.exists()
     lines = [ln.strip() for ln in manifest_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    assert len(lines) == 25
+    assert len(lines) == 27
 
     for line in lines:
         expected_sha, rel = line.split(maxsplit=1)
@@ -83,11 +83,13 @@ def test_reproduce_main_tables_end_to_end(tmp_path: pathlib.Path):
         text=True,
         check=True,
     )
-    assert "[SHA256 OK] Verified 25/25" in proc.stdout
+    assert "[SHA256 OK] Verified 27/27" in proc.stdout
     assert "0 NaN/Inf" in proc.stdout
 
     ledger = json.loads(out_json.read_text(encoding="utf-8"))
-    assert len(ledger["source_file_sha256_manifest"]) == 25
+    assert len(ledger["source_file_sha256_manifest"]) == 27
+    assert "exp_codex_disjoint_audit.json" in ledger["source_file_sha256_manifest"]
+    assert "exp_clean_host_oracle_excision_control.json" in ledger["source_file_sha256_manifest"]
     assert ledger["host_preservation_contrast"]["sparse_summary"]["benchmark_cis_covering_zero"] == "15/15"
     assert ledger["host_preservation_contrast"]["sparse_summary"]["total_fineweb_cold_routing_hits"] == 0
     assert ledger["host_preservation_contrast"]["sparse_summary"]["total_fineweb_cold_routing_opportunities"] == 671744

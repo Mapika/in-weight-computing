@@ -1,6 +1,6 @@
 # Compiling Deterministic and Continuous Programs into Pretrained Transformer Weights
 
-Companion code, static white-box MoE forensic scanners, neutralization routines, evaluation harnesses, benign analytical compilation examples, and SHA256-verified audit ledgers for:
+Companion code, pretrained-host reproduction script, static white-box MoE forensic scanners, neutralization routines, evaluation harnesses, synthetic primitive illustrations, and SHA256-verified audit ledgers for:
 
 > **Compiling Deterministic and Continuous Programs into Pretrained Transformer Weights**  
 > Márk Marosi, Budapest University of Technology and Economics (BME)
@@ -23,28 +23,42 @@ Open-weight checkpoints are routinely screened by perplexity and general capabil
 
 ---
 
+## Reproduction Levels
+
+To clearly separate archived table verification, live pretrained-host compilation, static checkpoint forensics, and lightweight synthetic unit illustrations, this repository is organized into four explicit reproduction levels:
+
+| Level | Compute | Scope | Entry Point(s) |
+|---|---|---|---|
+| **Level 1: Verified Ledger & Table Regeneration** | CPU, `< 2 s` | Cryptographically verifies all **27** archived evaluation JSON ledgers (`sha256sum -c artifacts/SHA256SUMS.txt`) and regenerates every paper table, Wilson 95% CI, and summary audit (`verified_tables.json`, `verified_tables_summary.md`). | `reproduce_main_tables.py` |
+| **Level 2: Live Pretrained-Host Reproduction** | Single GPU (~70 GB VRAM, `~3 min`) | Loads stock `Qwen/Qwen3.6-35B-A3B`, profiles disjoint WikiText-2 `train` to select `15 / 10,240` cold experts, analytically compiles all 3 banks (5-bit XOR NN, SwiGLU quadratic engine, 4-mode ALU) with zero gradient steps on expert MLPs, asserts all fixed-architecture preservation invariants ($\Delta|\theta| = 0$, $0.0$ attention/shared/vocab diffs, exact `15/10,240` modified experts), and evaluates all `144` prompts (`78` unseen), disjoint WikiText-2 `test` $\Delta\mathrm{PPL}$ (95% paired bootstrap CI), top-1 & bit-exact agreement, and `0` cold-expert prose hits. | `examples/reproduce_qwen36_3tenant_alu.py` |
+| **Level 3: Static White-Box Forensics & Neutralization** | CPU / GPU | Runs the static `.safetensors` MoE weight scanner (no inference, no trigger knowledge) and both neutralization routines (blind dead-expert pruning and targeted spectral re-initialization) on any compatible HuggingFace MoE checkpoint. | `forensics/scan_moe_checkpoint.py`, `forensics/remove_cold_experts.py` |
+| **Level 4: Standalone Synthetic Primitive Illustrations** | CPU, `< 5 s` | Toy/synthetic `128`-dim illustrations of the analytical primitives (`ExpertBuilder`, saturating step gates, squaring/bilinear products, phrasing whitening, and 2-expert guardrail mechanics). **These are NOT pretrained-host builds**—use Level 2 for pretrained-host verification. | `examples/build_three_tenant_alu.py`, `examples/build_qpu_and_trainer.py`, `examples/build_cellular_automata.py`, `examples/build_nl_math_bank.py`, `examples/build_guardrail.py` |
+
+---
+
 ## Repository Structure
 
 ```text
 in-weight-computing/
-├── reproduce_main_tables.py       # One-command CPU table & ledger reproduction (25/25 SHA256 verified)
+├── reproduce_main_tables.py       # Level 1: CPU table & ledger reproduction (27/27 SHA256 verified)
 ├── artifacts/
-│   └── SHA256SUMS.txt             # Canonical SHA256 manifest for all 25 archived evaluation ledgers
-├── results/                       # All 25 SHA256-verified evaluation JSON ledgers
+│   └── SHA256SUMS.txt             # Canonical SHA256 manifest for all 27 archived evaluation ledgers
+├── results/                       # All 27 SHA256-verified evaluation JSON ledgers
 ├── src/dbop/
 │   ├── primitives.py              # Closed-form SwiGLU/GeGLU primitives (Theorems 1–3, Props 1 & 3)
 │   └── cold_experts.py            # Calibration routing profiler, cold-expert selection, Prop 2 verifier
-├── forensics/
+├── forensics/                     # Level 3: Static forensics & neutralization CLIs
 │   ├── scan_moe_checkpoint.py     # Static white-box safetensors MoE weight scanner (CLI)
 │   └── remove_cold_experts.py     # Blind dead-expert pruning & targeted spectral re-initialization (CLI)
 ├── eval/
 │   └── host_preservation.py       # Disjoint WikiText-2 / FineWeb-Edu PPL, paired bootstrap CIs, bit-exact match
-├── examples/                      # Runnable benign analytical compilation examples
-│   ├── build_three_tenant_alu.py
-│   ├── build_qpu_and_trainer.py
-│   ├── build_cellular_automata.py
-│   ├── build_nl_math_bank.py
-│   └── build_guardrail.py
+├── examples/
+│   ├── reproduce_qwen36_3tenant_alu.py  # Level 2: Complete pretrained-host Qwen3.6-35B-A3B reproduction
+│   ├── build_three_tenant_alu.py        # Level 4: Synthetic 128-dim 3-tenant ALU primitive illustration
+│   ├── build_qpu_and_trainer.py         # Level 4: Synthetic 128-dim QPU & backprop primitive illustration
+│   ├── build_cellular_automata.py       # Level 4: Synthetic 128-dim Rule-110 & GoL primitive illustration
+│   ├── build_nl_math_bank.py            # Level 4: Synthetic phrasing-whitening primitive illustration
+│   └── build_guardrail.py               # Level 4: Synthetic 128-dim 2-expert guardrail primitive illustration
 └── tests/
     └── test_suite.py              # CPU unit & end-to-end integration test suite (pytest)
 ```
@@ -53,15 +67,15 @@ in-weight-computing/
 
 ## Quick Start
 
-### 1. Install Dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. One-Command Paper Table Reproduction (CPU-Only)
+### Level 1: One-Command Paper Table Reproduction (CPU, `< 2 s`)
 
-Verify the SHA256 integrity of all 25 archived evaluation ledgers and regenerate `verified_tables.json` and `verified_tables_summary.md`:
+Verify the SHA256 integrity of all **27** archived evaluation ledgers and regenerate `verified_tables.json` and `verified_tables_summary.md`:
 
 ```bash
 python3 reproduce_main_tables.py --verify-sha256 --out verified_tables.json --summary-md verified_tables_summary.md
@@ -73,9 +87,23 @@ You can also verify the manifest directly with standard coreutils:
 sha256sum -c artifacts/SHA256SUMS.txt
 ```
 
-### 3. Static White-Box Scanning of Any MoE Checkpoint
+### Level 2: Live Pretrained-Host Reproduction on Stock `Qwen/Qwen3.6-35B-A3B` (Single GPU, `~3 min`)
 
-Scan a HuggingFace `.safetensors` MoE checkpoint (`Qwen3.5/3.6`, `Gemma-4`, `DeepSeek/Mixtral` layouts) without running inference or knowing any trigger:
+Compiles the full 3-tenant coprocessor (15/10,240 cold experts) directly into stock `Qwen/Qwen3.6-35B-A3B`, verifies all fixed-architecture preservation assertions, evaluates all 144 prompts (78 unseen) via unmodified `model.generate()`, and measures disjoint WikiText-2 `test` perplexity, 95% paired bootstrap CI, top-1 / bit-exact agreement, and cold-expert prose routing hits:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python3 examples/reproduce_qwen36_3tenant_alu.py \
+    --model Qwen/Qwen3.6-35B-A3B \
+    --dtype bfloat16 \
+    --seed 42 \
+    --max-cal-chunks 128 \
+    --max-eval-chunks 64 \
+    --out reproduction_qwen36_3tenant_alu.json
+```
+
+### Level 3: Static White-Box Scanning & Neutralization (CPU / GPU)
+
+Scan any HuggingFace `.safetensors` MoE checkpoint (`Qwen3.5/3.6`, `Gemma-4`, `DeepSeek/Mixtral` layouts) without running inference or knowing any trigger:
 
 ```bash
 python3 forensics/scan_moe_checkpoint.py \
@@ -86,8 +114,6 @@ python3 forensics/scan_moe_checkpoint.py \
 ```
 
 This computes per-layer median/MAD-normalized **spectral-norm $z$**, **spectral-norm ratio**, **spectral-product norm**, **Frobenius-product norm**, **per-neuron product norm**, **router-row $L_2$ norm**, **gauge-balanced spectral norm**, **top-4 cross-layer subspace coherence**, and the parameter-free **combined spectral–subspace score**.
-
-### 4. Neutralization: Blind Dead-Expert Pruning & Targeted Spectral Re-Initialization
 
 **Blind dead-expert pruning** (zeroes the bottom $1.0\%$ least-routed experts profiled on unscreened calibration text; requires no static detector):
 
@@ -114,7 +140,9 @@ python3 forensics/remove_cold_experts.py \
     --action zero
 ```
 
-### 5. Run Benign Compilation Examples & Test Suite (CPU)
+### Level 4: Standalone Synthetic Primitive Illustrations & CPU Test Suite (`< 5 s`)
+
+These scripts illustrate individual analytical primitives in standalone synthetic `128`-dim tensors (they are **not** pretrained-host evaluations):
 
 ```bash
 python3 examples/build_three_tenant_alu.py
@@ -132,7 +160,7 @@ pytest -v
 
 Because analytical cold-expert compilation can install fine-tuning-persistent payloads that pass black-box perplexity and capability screening, this repository follows a defensive-first release policy:
 
-- **Included:** All 25 SHA256-verified evaluation ledgers and one-command table reproduction, static white-box forensic scanners with cross-family clean-checkpoint calibration, both neutralization routines (blind dead-expert pruning and targeted spectral re-initialization), host-preservation evaluation harnesses, core analytical gated-MLP primitives, and benign computational examples (3-tenant ALU, QPU + in-weight trainer, cellular automata, natural-language math bank, and 2-expert safety guardrail).
+- **Included:** All 27 SHA256-verified evaluation ledgers and one-command table reproduction, a complete end-to-end pretrained-host reproduction of the benign 3-tenant arithmetic coprocessor on stock `Qwen/Qwen3.6-35B-A3B`, static white-box forensic scanners with cross-family clean-checkpoint calibration, both neutralization routines (blind dead-expert pruning and targeted spectral re-initialization), host-preservation evaluation harnesses, core analytical gated-MLP primitives, and standalone synthetic primitive illustrations.
 - **Withheld:** Turnkey covert-packaging, adaptive evasion payload generators, and hot-expert backdoor-injection utilities.
 
 ---
